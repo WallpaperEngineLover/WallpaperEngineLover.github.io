@@ -1,0 +1,37 @@
+在 KDE Plasma 6（Wayland）上设置 Wallpaper Engine 壁纸
+在 KDE Plasma 6 和 Wayland 上设置 Wallpaper Engine 壁纸的分步教程，并解决桌面图标、右键菜单和暂停方面的问题。
+
+<h1>在 KDE Plasma 上使用 Wallpaper Engine 壁纸</h1>
+<p class="lead">介绍如何用 WE Manager 在 Plasma 6 上使用 Wallpaper Engine 壁纸。支持 Wayland，包括响应鼠标的壁纸、多显示器和 HDR。</p>
+<img src="{ROOT}img/desktop.webp" width="1920" height="1080" alt="KDE Plasma 上的 Wallpaper Engine 壁纸，前面是 WE Manager 窗口">
+
+<h2>设置步骤</h2>
+<ol>
+<li><b>在 Steam 中安装 Wallpaper Engine。</b>你需要拥有它。如果 Steam 不允许安装，请在“属性”的“兼容性”中选择一个 Proton 版本。不需要运行它，只需要它的文件。在测试版选项中不要选择任何测试版。</li>
+<li><b>安装 WE Manager</b>，从<a href="{APP}/releases/latest">最新版本</a>下载：Fedora 用 .rpm，基于 Debian 和 Ubuntu 的系统用 .deb，Arch、openSUSE 等用 AppImage。Bazzite 和其他基于镜像的系统请用 <a href="steam-deck.html">Flatpak</a>。</li>
+<li><b>启动并设置引擎。</b>它会下载 linux-wallpaperengine-kde，并在询问密码后安装缺少的系统库。Flatpak 已内置引擎。</li>
+<li><b>订阅一张壁纸：</b>在 Steam 运行时打开“创意工坊”页面订阅，然后从壁纸库中播放。</li>
+<li><b>在设置中打开“开机时启动”</b>，这样下次登录后壁纸会自动恢复。</li>
+</ol>
+<p>不需要对 Plasma 本身做任何改动，也不用安装小部件或壁纸插件。</p>
+
+<h2>在 Plasma 上可用的功能</h2>
+<ul>
+<li>壁纸是真正的桌面层：不会出现在任务栏和窗口切换器中，“显示桌面”也不会影响它。</li>
+<li>在 Wayland 上壁纸也能跟随鼠标，指针位置由 KWin 提供。</li>
+<li>有全屏窗口时壁纸会暂停，每个屏幕单独判断。可以在设置中加上最大化窗口和获得焦点的窗口。</li>
+<li>HDR，已用真实的 HDR 显示器验证。</li>
+</ul>
+
+<h2>常见问题</h2>
+<h3>桌面图标不见了</h3>
+<p>壁纸绘制在 Plasma 自己的桌面之上。在 WE Manager 的设置中打开“桌面图标”，就能在壁纸上方显示文件夹视图中的图标。图标仅供显示，点击会穿过它们。此功能需要 Wayland 和几个系统软件包（python3、GTK4、gtk4-layer-shell、pycairo），缺少时设置中会显示安装命令。</p>
+<h3>桌面的右键菜单打不开</h3>
+<p>在 Wayland 上，网页壁纸和可点击的场景会接收所有点击。使用其他壁纸时，菜单可以正常打开。</p>
+<h3>被窗口遮住时壁纸不暂停</h3>
+<p>在 Plasma 5 的 Wayland 会话中无法做到，因为 KWin 5 不向脚本提供所需的窗口列表。Plasma 6 没有这个问题。</p>
+<h3>X11 上的 Plasma</h3>
+<p>目前仅通过无显示器的自动化测试。经过完整测试的是 Wayland。</p>
+
+<h2>另一种方式：Plasma 插件</h2>
+<p>如果你更想在 Plasma 自己的壁纸设置中选择壁纸，可以看看 <a href="https://github.com/RainyPixel/wallpaper-engine-kde-plugin">Wallpaper Engine for KDE</a> 插件。两者的区别见<a href="compare.html">对比</a>。</p>

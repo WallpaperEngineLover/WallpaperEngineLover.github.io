@@ -1,0 +1,78 @@
+WE Manager - Wallpaper Engine unter Linux
+Wallpaper-Engine-Hintergründe unter Linux abspielen: Szenen, Videos und Web. Mit Workshop, Bibliothek und Playlists für KDE Plasma, GNOME, Hyprland und mehr.
+
+<h1>Wallpaper Engine unter Linux</h1>
+<p class="lead">WE Manager durchsucht den Steam Workshop, verwaltet deine Bibliothek und spielt Szenen-, Video- und
+Web-Hintergründe auf deinem Desktop ab. Für KDE Plasma, GNOME, Hyprland, COSMIC, XFCE und Cinnamon, unter Wayland und X11.</p>
+<div class="buttons">
+<a class="main" href="{APP}/releases/latest">Herunterladen</a>
+<a href="{APP}">Quellcode auf GitHub</a>
+</div>
+<img src="{ROOT}img/desktop.webp" width="1920" height="1080" alt="WE Manager unter KDE Plasma, dahinter läuft ein Hintergrund aus Wallpaper Engine">
+
+<h2>Was es kann</h2>
+<ul>
+<li><b>Workshop:</b> mit Filtern suchen, abonnieren, bewerten und favorisieren, direkt in der App.</li>
+<li><b>Bibliothek:</b> Ordner, Tags, Backups und weitere Bibliotheken auf anderen Festplatten.</li>
+<li><b>Mehrere Monitore:</b> ein Hintergrund pro Bildschirm, einer über alle oder mehrere auf einem Bildschirm.</li>
+<li><b>Playlists:</b> pro Bildschirm, mit Timern, Tag- und Nachtlisten und Zeitplänen.</li>
+<li><b>Einstellungen pro Hintergrund:</b> seine eigenen Eigenschaften ändern sich live, dazu Skalierung, FPS-Limit, Lautstärke und Bildfilter.</li>
+<li><b>HDR:</b> Ausgabe über das Farbmanagement-Protokoll von Wayland, auf einem echten HDR-Monitor unter KDE Plasma geprüft.</li>
+<li><b>Editor:</b> lwe-editor öffnet und speichert dieselben Projekte wie der Editor von Wallpaper Engine.</li>
+</ul>
+<div class="shots">
+<figure><img src="{ROOT}img/library.webp" width="1280" height="800" loading="lazy" alt="Die Bibliothek mit Ordnern und Filtern"><figcaption>Bibliothek</figcaption></figure>
+<figure><img src="{ROOT}img/details.webp" width="1280" height="800" loading="lazy" alt="Einstellungen eines Hintergrunds"><figcaption>Einstellungen eines Hintergrunds</figcaption></figure>
+<figure><img src="{ROOT}img/playlists.webp" width="1280" height="800" loading="lazy" alt="Eine Playlist"><figcaption>Playlists</figcaption></figure>
+<figure><img src="{ROOT}img/editor.webp" width="1920" height="1032" loading="lazy" alt="Ein Szenen-Hintergrund im lwe-editor"><figcaption>Editor</figcaption></figure>
+</div>
+
+<h2 id="install">Installation</h2>
+<ol>
+<li>Installiere Wallpaper Engine über Steam. Von dort kommen die Hintergründe und die Assets.</li>
+<li>Lade WE Manager aus dem <a href="{APP}/releases/latest">neuesten Release</a>:
+<ul>
+<li><b>Debian, Ubuntu, Mint, Zorin, Pop!_OS:</b> das .deb</li>
+<li><b>Fedora:</b> das .rpm</li>
+<li><b>Arch und andere:</b> das AppImage</li>
+<li><b>Bazzite, Silverblue, SteamOS:</b> das Flatpak, es enthält die Engine schon</li>
+</ul></li>
+<li>Starte es. Beim ersten Start hilft es dir, die Engine einzurichten, danach wählst du einen Hintergrund.</li>
+</ol>
+<p>Das Flatpak im Terminal (braucht Flathub für die Laufzeitumgebung):</p>
+<pre>curl -LO {APP}/releases/latest/download/we-manager.flatpak
+flatpak install --user we-manager.flatpak</pre>
+<p>Schritt für Schritt: <a href="kde.html">KDE Plasma</a>, <a href="steam-deck.html">Steam Deck und Bazzite</a>.</p>
+<p>Du willst nur die Engine für die Kommandozeile? In ihrem <a href="{ENGINE}#quick-start">Schnellstart</a> (Englisch) gibt es ein portables Paket.</p>
+
+<h2>Unterstützte Desktops</h2>
+<div class="scroll"><table>
+<tr><th>Desktop</th><th>Sitzung</th><th>Status</th></tr>
+<tr><td>KDE Plasma 6</td><td>Wayland</td><td>Unterstützt</td></tr>
+<tr><td>GNOME</td><td>Wayland</td><td>Unterstützt, mit der mitgelieferten Shell-Erweiterung</td></tr>
+<tr><td>Hyprland, COSMIC</td><td>Wayland</td><td>Unterstützt</td></tr>
+<tr><td>XFCE, Cinnamon</td><td>X11</td><td>Unterstützt</td></tr>
+<tr><td>Pantheon (elementary OS)</td><td>XWayland</td><td>Unterstützt, der Hintergrund fängt die Klicks auf den Desktop ab</td></tr>
+<tr><td>sway, niri, KDE Plasma unter X11</td><td></td><td>Nur automatische Tests ohne echten Bildschirm</td></tr>
+</table></div>
+<p>Zu den <a href="{ENGINE}#tested-distributions">getesteten Distributionen</a> gehören Fedora, Ubuntu, Debian, openSUSE, Arch,
+Manjaro, CachyOS, Linux Mint, Bazzite und SteamOS.</p>
+
+<h2 id="faq">Fragen</h2>
+<h3>Funktioniert Wallpaper Engine unter Linux?</h3>
+<p>Eine offizielle Linux-Version von Wallpaper Engine gibt es nicht. Die Hintergründe lassen sich aber mit Open-Source-Engines abspielen. WE Manager ist eine Desktop-App, die den Workshop durchsucht und die Hintergründe mit linux-wallpaperengine-kde abspielt.</p>
+<h3>Muss ich Wallpaper Engine kaufen?</h3>
+<p>Ja. Die Hintergründe kommen aus dem Steam Workshop, und die Engine braucht die mitgelieferten Assets, deshalb muss es über Steam installiert sein. Nimm die normale Version, keine Beta.</p>
+<h3>Funktioniert es unter KDE Plasma mit Wayland?</h3>
+<p>Ja, unter Plasma 6. Der Hintergrund ist eine echte Desktop-Fläche, taucht also weder in der Fensterleiste noch im Fensterwechsler auf, und Hintergründe, die auf die Maus reagieren, funktionieren. Unter Plasma 5 mit Wayland pausiert er nicht hinter Fenstern.</p>
+<h3>Funktioniert es unter GNOME?</h3>
+<p>Ja. GNOME unter Wayland braucht eine Shell-Erweiterung, die WE Manager für dich installiert. Melde dich danach einmal ab und wieder an.</p>
+<h3>Funktioniert es auf dem Steam Deck oder mit Bazzite?</h3>
+<p>Ja, im Desktop-Modus. Nimm das Flatpak, es enthält die Engine und lässt das schreibgeschützte System unberührt. SteamOS wurde in einer virtuellen Maschine getestet, die dem Deck nachempfunden ist.</p>
+<h3>Welche Arten von Hintergründen funktionieren?</h3>
+<p>Szenen-, Video- und Web-Hintergründe. Die Darstellung der Szenen richtet sich nach Wallpaper Engine 2.9 und wurde mit knapp 300 Hintergründen aus dem Workshop damit verglichen. Was noch fehlt, steht unter <a href="{ENGINE}#limitations">Limitations</a> (Englisch).</p>
+<h3>Pausiert es, während ich spiele?</h3>
+<p>Ja, hinter Vollbildfenstern von Haus aus. Auf Wunsch auch hinter maximierten oder aktiven Fenstern, im Akkubetrieb und wenn der PC nicht benutzt wird.</p>
+<h3>Warum öffnet sich das Rechtsklickmenü meines Desktops nicht?</h3>
+<p>Unter Wayland fangen Web-Hintergründe und anklickbare Szenen alle Mausklicks auf den Desktop ab. Andere Hintergründe lassen die Klicks unter KDE Plasma, Hyprland und GNOME zum Desktop durch.</p>
+<p>Du schwankst noch zwischen den Projekten? Hier ist der <a href="compare.html">Vergleich</a>.</p>

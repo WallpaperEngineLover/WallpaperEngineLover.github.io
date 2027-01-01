@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WE Manager - Wallpaper Engine на Linux</title>
+<meta name="description" content="Обои Wallpaper Engine на Linux: сцены, видео и веб. Мастерская, библиотека и плейлисты для KDE Plasma, GNOME, Hyprland и других окружений.">
+<link rel="canonical" href="https://wallpaperenginelover.github.io/ru/">
+<link rel="alternate" hreflang="en" href="https://wallpaperenginelover.github.io/">
+<link rel="alternate" hreflang="de" href="https://wallpaperenginelover.github.io/de/">
+<link rel="alternate" hreflang="ru" href="https://wallpaperenginelover.github.io/ru/">
+<link rel="alternate" hreflang="zh-CN" href="https://wallpaperenginelover.github.io/zh/">
+<link rel="alternate" hreflang="x-default" href="https://wallpaperenginelover.github.io/">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WE Manager - Wallpaper Engine на Linux">
+<meta property="og:description" content="Обои Wallpaper Engine на Linux: сцены, видео и веб. Мастерская, библиотека и плейлисты для KDE Plasma, GNOME, Hyprland и других окружений.">
+<meta property="og:url" content="https://wallpaperenginelover.github.io/ru/">
+<meta property="og:image" content="https://wallpaperenginelover.github.io/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "WE Manager", "operatingSystem": "Linux", "applicationCategory": "UtilitiesApplication", "url": "https://wallpaperenginelover.github.io/ru/", "downloadUrl": "https://github.com/WallpaperEngineLover/we_manager/releases/latest", "sameAs": "https://github.com/WallpaperEngineLover/we_manager", "license": "https://opensource.org/license/mit", "image": "https://wallpaperenginelover.github.io/img/social.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Работает ли Wallpaper Engine на Linux?", "acceptedAnswer": {"@type": "Answer", "text": "Официальной версии Wallpaper Engine для Linux нет, но его обои можно запускать с помощью открытых движков. WE Manager - это приложение, которое показывает Мастерскую и запускает обои через linux-wallpaperengine-kde."}}, {"@type": "Question", "name": "Нужно ли покупать Wallpaper Engine?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Обои берутся из его Мастерской Steam, а движку нужны ресурсы из его комплекта, поэтому он должен быть установлен через Steam. Используйте обычную версию, а не бета-ветку."}}, {"@type": "Question", "name": "Работает ли это в KDE Plasma на Wayland?", "acceptedAnswer": {"@type": "Answer", "text": "Да, в Plasma 6. Обои - это настоящая поверхность рабочего стола, поэтому их нет на панели задач и в переключателе окон, а обои, реагирующие на мышь, работают. В Plasma 5 на Wayland они не приостанавливаются за окнами."}}, {"@type": "Question", "name": "Работает ли это в GNOME?", "acceptedAnswer": {"@type": "Answer", "text": "Да. Для GNOME на Wayland нужно расширение GNOME Shell, WE Manager установит его сам. После этого один раз выйдите из сеанса и войдите снова."}}, {"@type": "Question", "name": "Работает ли это на Steam Deck или в Bazzite?", "acceptedAnswer": {"@type": "Answer", "text": "Да, в режиме рабочего стола. Берите Flatpak: движок уже внутри, а система, доступная только для чтения, не затрагивается. SteamOS проверялась в виртуальной машине с параметрами Deck."}}, {"@type": "Question", "name": "Какие типы обоев работают?", "acceptedAnswer": {"@type": "Answer", "text": "Сцены, видео и веб-обои. Отрисовка сцен повторяет Wallpaper Engine 2.9 и сравнивалась с ним почти на 300 обоях из Мастерской. Чего пока не хватает, описано в разделе Limitations (на английском)."}}, {"@type": "Question", "name": "Приостанавливаются ли обои во время игры?", "acceptedAnswer": {"@type": "Answer", "text": "Да, за полноэкранными окнами это происходит по умолчанию. Можно включить паузу и за развёрнутыми или активными окнами, при работе от батареи и при бездействии компьютера."}}, {"@type": "Question", "name": "Почему не открывается контекстное меню рабочего стола?", "acceptedAnswer": {"@type": "Answer", "text": "На Wayland веб-обои и интерактивные сцены перехватывают все щелчки по рабочему столу. Остальные обои в KDE Plasma, Hyprland и GNOME пропускают щелчки к рабочему столу."}}]}]}</script>
+</head>
+<body>
+<header>
+<a class="name" href="./"><img src="../img/icon.png" width="32" height="32" alt="">WE Manager</a>
+<a href="./#install">Установка</a>
+<a href="./#faq">Вопросы</a>
+<a href="kde.html">KDE</a>
+<a href="steam-deck.html">Steam Deck</a>
+<a href="compare.html">Сравнение</a>
+<a href="https://github.com/WallpaperEngineLover/we_manager">GitHub</a>
+<nav class="languages"><a href=".././" lang="en" hreflang="en">English</a> <a href="../de/" lang="de" hreflang="de">Deutsch</a> <b>Русский</b> <a href="../zh/" lang="zh-CN" hreflang="zh-CN">简体中文</a></nav>
+</header>
+<main>
+<h1>Обои Wallpaper Engine на Linux</h1>
+<p class="lead">WE Manager ищет обои в Мастерской Steam, хранит вашу библиотеку и запускает сцены, видео и веб-обои на рабочем
+столе. Работает в KDE Plasma, GNOME, Hyprland, COSMIC, XFCE и Cinnamon, на Wayland и X11.</p>
+<div class="buttons">
+<a class="main" href="https://github.com/WallpaperEngineLover/we_manager/releases/latest">Скачать</a>
+<a href="https://github.com/WallpaperEngineLover/we_manager">Исходный код на GitHub</a>
+</div>
+<img src="../img/desktop.webp" width="1920" height="1080" alt="WE Manager в KDE Plasma, за окном работают обои Wallpaper Engine">
+
+<h2>Возможности</h2>
+<ul>
+<li><b>Мастерская:</b> поиск с фильтрами, подписка, оценки и избранное прямо в приложении.</li>
+<li><b>Библиотека:</b> папки, теги, резервные копии и дополнительные библиотеки на других дисках.</li>
+<li><b>Несколько мониторов:</b> свои обои на каждом экране, одни на все экраны или несколько на одном экране.</li>
+<li><b>Плейлисты:</b> для каждого экрана, с таймерами, дневными и ночными списками и расписанием.</li>
+<li><b>Настройки обоев:</b> собственные параметры обоев меняются на лету, а также масштаб, ограничение FPS, громкость и фильтры изображения.</li>
+<li><b>HDR:</b> вывод через протокол управления цветом Wayland, проверено на настоящем HDR-мониторе в KDE Plasma.</li>
+<li><b>Редактор:</b> lwe-editor открывает и сохраняет те же проекты, что и редактор самого Wallpaper Engine.</li>
+</ul>
+<div class="shots">
+<figure><img src="../img/library.webp" width="1280" height="800" loading="lazy" alt="Библиотека обоев с папками и фильтрами"><figcaption>Библиотека</figcaption></figure>
+<figure><img src="../img/details.webp" width="1280" height="800" loading="lazy" alt="Настройки отдельных обоев"><figcaption>Настройки обоев</figcaption></figure>
+<figure><img src="../img/playlists.webp" width="1280" height="800" loading="lazy" alt="Плейлист"><figcaption>Плейлисты</figcaption></figure>
+<figure><img src="../img/editor.webp" width="1920" height="1032" loading="lazy" alt="Обои-сцена, открытые в lwe-editor"><figcaption>Редактор</figcaption></figure>
+</div>
+
+<h2 id="install">Установка</h2>
+<ol>
+<li>Установите Wallpaper Engine через Steam. Оттуда берутся обои и общие ресурсы.</li>
+<li>Скачайте WE Manager из <a href="https://github.com/WallpaperEngineLover/we_manager/releases/latest">последнего релиза</a>:
+<ul>
+<li><b>Debian, Ubuntu, Mint, Zorin, Pop!_OS:</b> файл .deb</li>
+<li><b>Fedora:</b> файл .rpm</li>
+<li><b>Arch и другие:</b> AppImage</li>
+<li><b>Bazzite, Silverblue, SteamOS:</b> Flatpak, движок уже внутри</li>
+</ul></li>
+<li>Запустите его. При первом запуске он поможет настроить движок, после этого выберите обои.</li>
+</ol>
+<p>Установка Flatpak из терминала (для среды выполнения нужен Flathub):</p>
+<pre>curl -LO https://github.com/WallpaperEngineLover/we_manager/releases/latest/download/we-manager.flatpak
+flatpak install --user we-manager.flatpak</pre>
+<p>Пошаговые инструкции: <a href="kde.html">KDE Plasma</a>, <a href="steam-deck.html">Steam Deck и Bazzite</a>.</p>
+<p>Нужен только движок для командной строки? Портативная сборка есть в его <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde#quick-start">кратком руководстве</a> (на английском).</p>
+
+<h2>Поддерживаемые окружения</h2>
+<div class="scroll"><table>
+<tr><th>Окружение</th><th>Сеанс</th><th>Состояние</th></tr>
+<tr><td>KDE Plasma 6</td><td>Wayland</td><td>Поддерживается</td></tr>
+<tr><td>GNOME</td><td>Wayland</td><td>Поддерживается, с расширением GNOME Shell из комплекта</td></tr>
+<tr><td>Hyprland, COSMIC</td><td>Wayland</td><td>Поддерживается</td></tr>
+<tr><td>XFCE, Cinnamon</td><td>X11</td><td>Поддерживается</td></tr>
+<tr><td>Pantheon (elementary OS)</td><td>XWayland</td><td>Поддерживается, но обои перехватывают щелчки по рабочему столу</td></tr>
+<tr><td>sway, niri, KDE Plasma на X11</td><td></td><td>Только автоматические тесты без реального экрана</td></tr>
+</table></div>
+<p>Среди <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde#tested-distributions">проверенных дистрибутивов</a>: Fedora, Ubuntu, Debian, openSUSE, Arch,
+Manjaro, CachyOS, Linux Mint, Bazzite и SteamOS.</p>
+
+<h2 id="faq">Вопросы</h2>
+<h3>Работает ли Wallpaper Engine на Linux?</h3>
+<p>Официальной версии Wallpaper Engine для Linux нет, но его обои можно запускать с помощью открытых движков. WE Manager - это приложение, которое показывает Мастерскую и запускает обои через linux-wallpaperengine-kde.</p>
+<h3>Нужно ли покупать Wallpaper Engine?</h3>
+<p>Да. Обои берутся из его Мастерской Steam, а движку нужны ресурсы из его комплекта, поэтому он должен быть установлен через Steam. Используйте обычную версию, а не бета-ветку.</p>
+<h3>Работает ли это в KDE Plasma на Wayland?</h3>
+<p>Да, в Plasma 6. Обои - это настоящая поверхность рабочего стола, поэтому их нет на панели задач и в переключателе окон, а обои, реагирующие на мышь, работают. В Plasma 5 на Wayland они не приостанавливаются за окнами.</p>
+<h3>Работает ли это в GNOME?</h3>
+<p>Да. Для GNOME на Wayland нужно расширение GNOME Shell, WE Manager установит его сам. После этого один раз выйдите из сеанса и войдите снова.</p>
+<h3>Работает ли это на Steam Deck или в Bazzite?</h3>
+<p>Да, в режиме рабочего стола. Берите Flatpak: движок уже внутри, а система, доступная только для чтения, не затрагивается. SteamOS проверялась в виртуальной машине с параметрами Deck.</p>
+<h3>Какие типы обоев работают?</h3>
+<p>Сцены, видео и веб-обои. Отрисовка сцен повторяет Wallpaper Engine 2.9 и сравнивалась с ним почти на 300 обоях из Мастерской. Чего пока не хватает, описано в разделе <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde#limitations">Limitations</a> (на английском).</p>
+<h3>Приостанавливаются ли обои во время игры?</h3>
+<p>Да, за полноэкранными окнами это происходит по умолчанию. Можно включить паузу и за развёрнутыми или активными окнами, при работе от батареи и при бездействии компьютера.</p>
+<h3>Почему не открывается контекстное меню рабочего стола?</h3>
+<p>На Wayland веб-обои и интерактивные сцены перехватывают все щелчки по рабочему столу. Остальные обои в KDE Plasma, Hyprland и GNOME пропускают щелчки к рабочему столу.</p>
+<p>Не можете выбрать между проектами? Посмотрите <a href="compare.html">сравнение</a>.</p>
+</main>
+<footer>
+Открытый исходный код: <a href="https://github.com/WallpaperEngineLover/we_manager">WE Manager</a> (MIT) и <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde">linux-wallpaperengine-kde</a> (GPL-3.0), форк <a href="https://github.com/Almamu/linux-wallpaperengine">Almamu/linux-wallpaperengine</a>. Проект не связан с Wallpaper Engine и Valve.
+</footer>
+</body>
+</html>

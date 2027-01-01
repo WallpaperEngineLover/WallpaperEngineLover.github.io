@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallpaper Engine unter KDE Plasma 6 (Wayland) einrichten</title>
+<meta name="description" content="Wallpaper Engine unter KDE Plasma 6 und Wayland Schritt für Schritt einrichten, mit Lösungen für Desktopsymbole, Rechtsklick und Pausieren.">
+<link rel="canonical" href="https://wallpaperenginelover.github.io/de/kde.html">
+<link rel="alternate" hreflang="en" href="https://wallpaperenginelover.github.io/kde.html">
+<link rel="alternate" hreflang="de" href="https://wallpaperenginelover.github.io/de/kde.html">
+<link rel="alternate" hreflang="ru" href="https://wallpaperenginelover.github.io/ru/kde.html">
+<link rel="alternate" hreflang="zh-CN" href="https://wallpaperenginelover.github.io/zh/kde.html">
+<link rel="alternate" hreflang="x-default" href="https://wallpaperenginelover.github.io/kde.html">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wallpaper Engine unter KDE Plasma 6 (Wayland) einrichten">
+<meta property="og:description" content="Wallpaper Engine unter KDE Plasma 6 und Wayland Schritt für Schritt einrichten, mit Lösungen für Desktopsymbole, Rechtsklick und Pausieren.">
+<meta property="og:url" content="https://wallpaperenginelover.github.io/de/kde.html">
+<meta property="og:image" content="https://wallpaperenginelover.github.io/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+<a class="name" href="./"><img src="../img/icon.png" width="32" height="32" alt="">WE Manager</a>
+<a href="./#install">Installation</a>
+<a href="./#faq">Fragen</a>
+<a href="kde.html">KDE</a>
+<a href="steam-deck.html">Steam Deck</a>
+<a href="compare.html">Vergleich</a>
+<a href="https://github.com/WallpaperEngineLover/we_manager">GitHub</a>
+<nav class="languages"><a href="../kde.html" lang="en" hreflang="en">English</a> <b>Deutsch</b> <a href="../ru/kde.html" lang="ru" hreflang="ru">Русский</a> <a href="../zh/kde.html" lang="zh-CN" hreflang="zh-CN">简体中文</a></nav>
+</header>
+<main>
+<h1>Wallpaper Engine unter KDE Plasma</h1>
+<p class="lead">So bekommst du Hintergründe aus Wallpaper Engine mit WE Manager auf Plasma 6. Unter Wayland, auch mit
+Hintergründen, die auf die Maus reagieren, mehreren Monitoren und HDR.</p>
+<img src="../img/desktop.webp" width="1920" height="1080" alt="Ein Hintergrund aus Wallpaper Engine unter KDE Plasma, davor das Fenster von WE Manager">
+
+<h2>Einrichtung</h2>
+<ol>
+<li><b>Installiere Wallpaper Engine in Steam.</b> Du musst es besitzen. Lässt Steam dich nicht installieren, wähle unter
+Eigenschaften, Kompatibilität eine Proton-Version. Starten musst du es nicht, nur die Dateien werden gebraucht. Unter Betas darf keine Beta ausgewählt sein.</li>
+<li><b>Installiere WE Manager</b> aus dem <a href="https://github.com/WallpaperEngineLover/we_manager/releases/latest">neuesten Release</a>: das .rpm unter Fedora, das .deb unter
+Debian, Ubuntu und deren Ablegern, das AppImage unter Arch, openSUSE und anderen. Für Bazzite und andere Image-basierte Systeme nimm das
+<a href="steam-deck.html">Flatpak</a>.</li>
+<li><b>Starte es und richte die Engine ein.</b> Es lädt linux-wallpaperengine-kde herunter und installiert fehlende Systembibliotheken,
+nachdem es nach deinem Passwort gefragt hat. Im Flatpak ist die Engine schon enthalten.</li>
+<li><b>Abonniere einen Hintergrund</b> in der Workshop-Ansicht, während Steam läuft, und spiele ihn dann aus der Bibliothek ab.</li>
+<li><b>Schalte "Beim Systemstart starten" ein</b>, zu finden in den Einstellungen, damit der Hintergrund nach der nächsten Anmeldung wieder da ist.</li>
+</ol>
+<p>An Plasma selbst musst du nichts ändern, es ist kein Widget und kein Hintergrund-Plugin nötig.</p>
+
+<h2>Was unter Plasma funktioniert</h2>
+<ul>
+<li>Der Hintergrund ist eine echte Desktop-Fläche: nicht in der Fensterleiste oder im Fensterwechsler, und "Arbeitsfläche anzeigen" lässt ihn in Ruhe.</li>
+<li>Hintergründe folgen der Maus auch unter Wayland, die Position kommt von KWin.</li>
+<li>Er pausiert hinter Vollbildfenstern, für jeden Bildschirm einzeln. Maximierte und aktive Fenster lassen sich in den Einstellungen dazunehmen.</li>
+<li>HDR, auf einem echten HDR-Monitor geprüft.</li>
+</ul>
+
+<h2>Häufige Probleme</h2>
+<h3>Meine Desktopsymbole sind weg</h3>
+<p>Der Hintergrund wird über dem Desktop von Plasma gezeichnet. Schalte in den Einstellungen von WE Manager "Desktopsymbole" ein,
+dann erscheinen die Symbole deiner Ordneransicht darüber. Sie werden nur angezeigt, Klicks gehen hindurch. Das braucht Wayland und ein paar Systempakete
+(python3, GTK4, gtk4-layer-shell, pycairo). Fehlt etwas, zeigen die Einstellungen den passenden Befehl.</p>
+<h3>Das Rechtsklickmenü des Desktops öffnet sich nicht</h3>
+<p>Web-Hintergründe und anklickbare Szenen fangen unter Wayland alle Klicks ab. Bei jedem anderen Hintergrund öffnet sich das Menü wie gewohnt.</p>
+<h3>Er pausiert nicht hinter Fenstern</h3>
+<p>Unter Plasma 5 mit Wayland geht das nicht, KWin 5 gibt Skripten die nötige Fensterliste nicht. Mit Plasma 6 klappt es.</p>
+<h3>Plasma unter X11</h3>
+<p>Das wird bisher nur durch automatische Tests ohne echten Bildschirm abgedeckt. Getestet ist Wayland.</p>
+
+<h2>Eine andere Möglichkeit: ein Plasma-Plugin</h2>
+<p>Wenn du Hintergründe lieber in den Hintergrundeinstellungen von Plasma auswählst, sieh dir das Plugin
+<a href="https://github.com/RainyPixel/wallpaper-engine-kde-plugin">Wallpaper Engine for KDE</a> an. Der
+<a href="compare.html">Vergleich</a> zeigt die Unterschiede.</p>
+</main>
+<footer>
+Open Source: <a href="https://github.com/WallpaperEngineLover/we_manager">WE Manager</a> (MIT) und <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde">linux-wallpaperengine-kde</a> (GPL-3.0), ein Fork von <a href="https://github.com/Almamu/linux-wallpaperengine">Almamu/linux-wallpaperengine</a>. Keine Verbindung zu Wallpaper Engine oder Valve.
+</footer>
+</body>
+</html>

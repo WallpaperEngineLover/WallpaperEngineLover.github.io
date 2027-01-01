@@ -1,0 +1,38 @@
+Wallpaper Engine on Steam Deck, SteamOS and Bazzite
+Run Wallpaper Engine wallpapers on the Steam Deck desktop, SteamOS and Bazzite with a Flatpak, without unlocking the read-only system.
+
+<h1>Wallpaper Engine on Steam Deck and Bazzite</h1>
+<p class="lead">SteamOS, Bazzite and Silverblue have a read-only system. The Flatpak of WE Manager has the wallpaper engine
+inside, so nothing has to be unlocked or layered.</p>
+<p class="note">Tested in virtual machines, for the Steam Deck in one shaped like it (1280x800, with a battery), not on a real Deck.
+If yours behaves differently, please <a href="{APP}/issues">open an issue</a>.</p>
+
+<h2>Setup</h2>
+<ol>
+<li><b>Switch to desktop mode.</b> On the Deck: Steam button, Power, Switch to Desktop. Game mode has no desktop, so there is no
+place for a wallpaper in it.</li>
+<li><b>Install Wallpaper Engine in Steam.</b> You have to own it. If Steam does not let you install it, pick a Proton
+version under Properties, Compatibility. You do not have to run it, only its files are needed. Under Betas it has to say "None".</li>
+<li><b>Install the Flatpak</b> in a terminal (Konsole on the Deck):
+<pre>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+curl -LO {APP}/releases/latest/download/we-manager.flatpak
+flatpak install --user we-manager.flatpak</pre></li>
+<li><b>Start WE Manager</b> from the menu, or with <code>flatpak run io.github.WallpaperEngineLover.we_manager</code>.</li>
+<li><b>Subscribe to a wallpaper</b> in the Workshop view while Steam is running, then play it from the library.</li>
+</ol>
+
+<h2>Save battery</h2>
+<ul>
+<li>Settings, Performance has a <b>Steam Deck</b> and a <b>Battery saver</b> preset.</li>
+<li>A lower FPS limit can apply only on battery, or the wallpaper can pause on battery altogether.</li>
+<li>Wallpapers pause behind fullscreen windows by default, so they stay out of the way of a game in desktop mode.</li>
+</ul>
+
+<h2>Common problems</h2>
+<h3>NVIDIA on Bazzite</h3>
+<p>The Flatpak needs the NVIDIA graphics extension that matches your driver. WE Manager can install it, and warns when the
+engine draws on the CPU.</p>
+<h3>Desktop icons or the right click menu are missing</h3>
+<p>Both are explained in the <a href="kde.html">KDE Plasma guide</a>.</p>
+<h3>Updates</h3>
+<p>WE Manager tells you about a new version. Download the new .flatpak and install it the same way, the engine is updated with it.</p>

@@ -1,0 +1,38 @@
+Wallpaper Engine auf Steam Deck, SteamOS und Bazzite
+Hintergründe aus Wallpaper Engine auf dem Desktop von Steam Deck, SteamOS und Bazzite, per Flatpak und ohne das schreibgeschützte System zu entsperren.
+
+<h1>Wallpaper Engine auf Steam Deck und Bazzite</h1>
+<p class="lead">SteamOS, Bazzite und Silverblue haben ein schreibgeschütztes System. Im Flatpak von WE Manager steckt die Engine
+schon drin, du musst also nichts entsperren und keine Pakete ins System einbauen.</p>
+<p class="note">Getestet in virtuellen Maschinen, für das Steam Deck in einer ihm nachempfundenen (1280x800, mit Akku), nicht auf einem echten Deck.
+Falls sich deins anders verhält, <a href="{APP}/issues">melde es bitte</a>.</p>
+
+<h2>Einrichtung</h2>
+<ol>
+<li><b>Wechsle in den Desktop-Modus.</b> Auf dem Deck: Steam-Taste, Ein/Aus, Zum Desktop wechseln. Der Spielmodus hat keinen Desktop,
+dort ist also kein Platz für einen Hintergrund.</li>
+<li><b>Installiere Wallpaper Engine in Steam.</b> Du musst es besitzen. Lässt Steam dich nicht installieren, wähle unter
+Eigenschaften, Kompatibilität eine Proton-Version. Starten musst du es nicht, nur die Dateien werden gebraucht. Unter Betas darf keine Beta ausgewählt sein.</li>
+<li><b>Installiere das Flatpak</b> in einem Terminal (auf dem Deck: Konsole):
+<pre>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+curl -LO {APP}/releases/latest/download/we-manager.flatpak
+flatpak install --user we-manager.flatpak</pre></li>
+<li><b>Starte WE Manager</b> über das Menü oder mit <code>flatpak run io.github.WallpaperEngineLover.we_manager</code>.</li>
+<li><b>Abonniere einen Hintergrund</b> in der Workshop-Ansicht, während Steam läuft, und spiele ihn dann aus der Bibliothek ab.</li>
+</ol>
+
+<h2>Akku sparen</h2>
+<ul>
+<li>Unter Einstellungen, Leistung gibt es die Voreinstellungen <b>Steam Deck</b> und <b>Energiesparen</b>.</li>
+<li>Ein niedrigeres FPS-Limit kann nur im Akkubetrieb gelten, oder der Hintergrund pausiert dann ganz.</li>
+<li>Hinter Vollbildfenstern pausieren Hintergründe von Haus aus und stören so kein Spiel im Desktop-Modus.</li>
+</ul>
+
+<h2>Häufige Probleme</h2>
+<h3>NVIDIA unter Bazzite</h3>
+<p>Das Flatpak braucht die NVIDIA-Grafikerweiterung, die zu deinem Treiber passt. WE Manager kann sie installieren und warnt dich,
+wenn die Engine auf der CPU zeichnet.</p>
+<h3>Desktopsymbole oder Rechtsklickmenü fehlen</h3>
+<p>Beides erklärt die <a href="kde.html">Anleitung für KDE Plasma</a>.</p>
+<h3>Updates</h3>
+<p>WE Manager meldet sich, wenn es eine neue Version gibt. Lade das neue .flatpak herunter und installiere es genauso, die Engine wird dabei mit aktualisiert.</p>

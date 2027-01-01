@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallpaper Engine на Steam Deck, SteamOS и Bazzite</title>
+<meta name="description" content="Обои Wallpaper Engine на рабочем столе Steam Deck, SteamOS и Bazzite через Flatpak, без разблокировки системы, доступной только для чтения.">
+<link rel="canonical" href="https://wallpaperenginelover.github.io/ru/steam-deck.html">
+<link rel="alternate" hreflang="en" href="https://wallpaperenginelover.github.io/steam-deck.html">
+<link rel="alternate" hreflang="de" href="https://wallpaperenginelover.github.io/de/steam-deck.html">
+<link rel="alternate" hreflang="ru" href="https://wallpaperenginelover.github.io/ru/steam-deck.html">
+<link rel="alternate" hreflang="zh-CN" href="https://wallpaperenginelover.github.io/zh/steam-deck.html">
+<link rel="alternate" hreflang="x-default" href="https://wallpaperenginelover.github.io/steam-deck.html">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wallpaper Engine на Steam Deck, SteamOS и Bazzite">
+<meta property="og:description" content="Обои Wallpaper Engine на рабочем столе Steam Deck, SteamOS и Bazzite через Flatpak, без разблокировки системы, доступной только для чтения.">
+<meta property="og:url" content="https://wallpaperenginelover.github.io/ru/steam-deck.html">
+<meta property="og:image" content="https://wallpaperenginelover.github.io/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+<a class="name" href="./"><img src="../img/icon.png" width="32" height="32" alt="">WE Manager</a>
+<a href="./#install">Установка</a>
+<a href="./#faq">Вопросы</a>
+<a href="kde.html">KDE</a>
+<a href="steam-deck.html">Steam Deck</a>
+<a href="compare.html">Сравнение</a>
+<a href="https://github.com/WallpaperEngineLover/we_manager">GitHub</a>
+<nav class="languages"><a href="../steam-deck.html" lang="en" hreflang="en">English</a> <a href="../de/steam-deck.html" lang="de" hreflang="de">Deutsch</a> <b>Русский</b> <a href="../zh/steam-deck.html" lang="zh-CN" hreflang="zh-CN">简体中文</a></nav>
+</header>
+<main>
+<h1>Wallpaper Engine на Steam Deck и Bazzite</h1>
+<p class="lead">В SteamOS, Bazzite и Silverblue система доступна только для чтения. Во Flatpak-пакете WE Manager движок уже
+внутри, поэтому ничего не нужно разблокировать и добавлять в систему.</p>
+<p class="note">Проверено в виртуальных машинах, для Steam Deck - в машине с его параметрами (1280x800, с батареей), но не на настоящем Deck.
+Если у вас что-то работает иначе, <a href="https://github.com/WallpaperEngineLover/we_manager/issues">сообщите об этом</a>.</p>
+
+<h2>Настройка</h2>
+<ol>
+<li><b>Перейдите в режим рабочего стола.</b> На Deck: кнопка Steam, "Питание", переход на рабочий стол. В игровом режиме рабочего стола
+нет, поэтому и обоям там негде появиться.</li>
+<li><b>Установите Wallpaper Engine в Steam.</b> Он должен быть куплен. Если Steam не даёт его установить, выберите версию Proton
+в разделе "Свойства", "Совместимость". Запускать его не нужно, требуются только файлы. В разделе бета-версий не должна быть выбрана бета.</li>
+<li><b>Установите Flatpak</b> в терминале (на Deck это Konsole):
+<pre>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+curl -LO https://github.com/WallpaperEngineLover/we_manager/releases/latest/download/we-manager.flatpak
+flatpak install --user we-manager.flatpak</pre></li>
+<li><b>Запустите WE Manager</b> из меню или командой <code>flatpak run io.github.WallpaperEngineLover.we_manager</code>.</li>
+<li><b>Подпишитесь на обои</b> в разделе "Мастерская", пока Steam запущен, затем включите их из библиотеки.</li>
+</ol>
+
+<h2>Экономия заряда</h2>
+<ul>
+<li>В разделе "Настройки", "Производительность" есть готовые профили <b>Steam Deck</b> и <b>Экономия батареи</b>.</li>
+<li>Более низкий предел FPS можно применять только при работе от батареи, или обои могут полностью останавливаться.</li>
+<li>За полноэкранными окнами обои приостанавливаются по умолчанию и не мешают игре в режиме рабочего стола.</li>
+</ul>
+
+<h2>Частые проблемы</h2>
+<h3>NVIDIA в Bazzite</h3>
+<p>Для Flatpak нужно графическое расширение NVIDIA той же версии, что и ваш драйвер. WE Manager может его установить и предупреждает,
+если движок рисует на процессоре.</p>
+<h3>Нет значков рабочего стола или контекстного меню</h3>
+<p>И то и другое объясняется в <a href="kde.html">инструкции для KDE Plasma</a>.</p>
+<h3>Обновления</h3>
+<p>WE Manager сообщит о новой версии. Скачайте новый файл .flatpak и установите его тем же способом, движок обновится вместе с ним.</p>
+</main>
+<footer>
+Открытый исходный код: <a href="https://github.com/WallpaperEngineLover/we_manager">WE Manager</a> (MIT) и <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde">linux-wallpaperengine-kde</a> (GPL-3.0), форк <a href="https://github.com/Almamu/linux-wallpaperengine">Almamu/linux-wallpaperengine</a>. Проект не связан с Wallpaper Engine и Valve.
+</footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+Wallpaper Engine on KDE Plasma 6 (Wayland): setup
+Set up Wallpaper Engine wallpapers on KDE Plasma 6 and Wayland, step by step, with fixes for desktop icons, right click and pausing.
+
+<h1>Wallpaper Engine on KDE Plasma</h1>
+<p class="lead">How to get Wallpaper Engine wallpapers on Plasma 6, with WE Manager. Works on Wayland, including mouse-reactive
+wallpapers, several monitors and HDR.</p>
+<img src="{ROOT}img/desktop.webp" width="1920" height="1080" alt="A Wallpaper Engine wallpaper on KDE Plasma behind the WE Manager window">
+
+<h2>Setup</h2>
+<ol>
+<li><b>Install Wallpaper Engine in Steam.</b> You have to own it. If Steam does not let you install it, pick a Proton
+version under Properties, Compatibility. You do not have to run it, only its files are needed. Under Betas it has to say "None".</li>
+<li><b>Install WE Manager</b> from the <a href="{APP}/releases/latest">latest release</a>: the .rpm on Fedora, the .deb on
+Debian and Ubuntu based systems, the AppImage on Arch, openSUSE and others. On Bazzite and other image-based systems take the
+<a href="steam-deck.html">Flatpak</a>.</li>
+<li><b>Start it and set up the engine.</b> It downloads linux-wallpaperengine-kde and installs missing system libraries after
+asking for your password. The Flatpak has the engine inside.</li>
+<li><b>Subscribe to a wallpaper</b> in the Workshop view while Steam is running, then play it from the library.</li>
+<li><b>Turn on autostart</b> in Settings, so the wallpaper is back after the next login.</li>
+</ol>
+<p>Nothing has to be added to Plasma itself, there is no widget or wallpaper plugin to install.</p>
+
+<h2>What works on Plasma</h2>
+<ul>
+<li>The wallpaper is a real desktop surface: not in the taskbar or the task switcher, and Show Desktop leaves it alone.</li>
+<li>Wallpapers follow the mouse on Wayland, the position comes from KWin.</li>
+<li>It pauses behind fullscreen windows, per screen. Maximized and focused windows can be added in Settings.</li>
+<li>HDR, checked on a real HDR monitor.</li>
+</ul>
+
+<h2>Common problems</h2>
+<h3>My desktop icons are gone</h3>
+<p>The wallpaper is drawn above Plasma's own desktop. Turn on "Desktop Icons" in WE Manager's Settings to
+show your Folder View icons above it. They are only shown, clicks pass through them. It needs Wayland and a few system packages
+(python3, GTK4, gtk4-layer-shell, pycairo), Settings shows the command when something is missing.</p>
+<h3>The right click menu of the desktop does not open</h3>
+<p>Web wallpapers and scenes you can click take all clicks on Wayland. With any other wallpaper the menu opens as usual.</p>
+<h3>It does not pause behind windows</h3>
+<p>On Plasma 5 with Wayland it cannot, KWin 5 does not give scripts the window list it needs. Plasma 6 is fine.</p>
+<h3>Plasma on X11</h3>
+<p>Only covered by automated headless tests so far. Wayland is the tested way.</p>
+
+<h2>Another way: a Plasma plugin</h2>
+<p>If you would rather pick wallpapers in Plasma's own wallpaper settings, look at the
+<a href="https://github.com/RainyPixel/wallpaper-engine-kde-plugin">Wallpaper Engine for KDE</a> plugin. The
+<a href="compare.html">comparison</a> shows the differences.</p>

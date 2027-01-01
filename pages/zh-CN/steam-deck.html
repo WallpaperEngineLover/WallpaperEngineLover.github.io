@@ -1,0 +1,33 @@
+在 Steam Deck、SteamOS 和 Bazzite 上使用 Wallpaper Engine 壁纸
+通过 Flatpak 在 Steam Deck 桌面模式、SteamOS 和 Bazzite 上使用 Wallpaper Engine 壁纸，无需解锁只读系统。
+
+<h1>在 Steam Deck 和 Bazzite 上使用 Wallpaper Engine 壁纸</h1>
+<p class="lead">SteamOS、Bazzite 和 Silverblue 的系统是只读的。WE Manager 的 Flatpak 已内置壁纸引擎，因此不需要解锁系统，也不需要往系统里加装软件包。</p>
+<p class="note">以上系统均在虚拟机中测试，其中 Steam Deck 使用的是模拟其配置的虚拟机（1280x800，带电池），没有在真正的 Deck 上测试。如果你的设备表现不同，请<a href="{APP}/issues">提交 issue</a>。</p>
+
+<h2>设置步骤</h2>
+<ol>
+<li><b>切换到桌面模式。</b>在 Deck 上：按 Steam 键，选择“电源”，再切换到桌面。游戏模式没有桌面，所以无法显示壁纸。</li>
+<li><b>在 Steam 中安装 Wallpaper Engine。</b>你需要拥有它。如果 Steam 不允许安装，请在“属性”的“兼容性”中选择一个 Proton 版本。不需要运行它，只需要它的文件。在测试版选项中不要选择任何测试版。</li>
+<li><b>安装 Flatpak</b>，在终端中运行（Deck 上是 Konsole）：
+<pre>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+curl -LO {APP}/releases/latest/download/we-manager.flatpak
+flatpak install --user we-manager.flatpak</pre></li>
+<li><b>启动 WE Manager：</b>从菜单启动，或运行 <code>flatpak run io.github.WallpaperEngineLover.we_manager</code>。</li>
+<li><b>订阅一张壁纸：</b>在 Steam 运行时打开“创意工坊”页面订阅，然后从壁纸库中播放。</li>
+</ol>
+
+<h2>节省电量</h2>
+<ul>
+<li>“设置”的“性能”中有 <b>Steam Deck</b> 和<b>省电</b>两个预设。</li>
+<li>可以只在使用电池时采用更低的帧率限制，也可以让壁纸在使用电池时完全暂停。</li>
+<li>默认情况下，有全屏窗口时壁纸会暂停，不会影响你在桌面模式下玩游戏。</li>
+</ul>
+
+<h2>常见问题</h2>
+<h3>Bazzite 上的 NVIDIA 显卡</h3>
+<p>Flatpak 需要与你的驱动版本一致的 NVIDIA 图形扩展。WE Manager 可以帮你安装，并会在引擎使用 CPU 渲染时发出提醒。</p>
+<h3>桌面图标或右键菜单不见了</h3>
+<p>这两个问题在 <a href="kde.html">KDE Plasma 教程</a>中都有说明。</p>
+<h3>更新</h3>
+<p>有新版本时 WE Manager 会提醒你。下载新的 .flatpak 文件并用同样的方法安装，引擎也会一起更新。</p>

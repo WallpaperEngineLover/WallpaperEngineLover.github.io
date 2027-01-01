@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallpaper Engine в KDE Plasma 6 (Wayland): настройка</title>
+<meta name="description" content="Пошаговая настройка обоев Wallpaper Engine в KDE Plasma 6 на Wayland и решения проблем со значками, контекстным меню и паузой.">
+<link rel="canonical" href="https://wallpaperenginelover.github.io/ru/kde.html">
+<link rel="alternate" hreflang="en" href="https://wallpaperenginelover.github.io/kde.html">
+<link rel="alternate" hreflang="de" href="https://wallpaperenginelover.github.io/de/kde.html">
+<link rel="alternate" hreflang="ru" href="https://wallpaperenginelover.github.io/ru/kde.html">
+<link rel="alternate" hreflang="zh-CN" href="https://wallpaperenginelover.github.io/zh/kde.html">
+<link rel="alternate" hreflang="x-default" href="https://wallpaperenginelover.github.io/kde.html">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wallpaper Engine в KDE Plasma 6 (Wayland): настройка">
+<meta property="og:description" content="Пошаговая настройка обоев Wallpaper Engine в KDE Plasma 6 на Wayland и решения проблем со значками, контекстным меню и паузой.">
+<meta property="og:url" content="https://wallpaperenginelover.github.io/ru/kde.html">
+<meta property="og:image" content="https://wallpaperenginelover.github.io/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+<a class="name" href="./"><img src="../img/icon.png" width="32" height="32" alt="">WE Manager</a>
+<a href="./#install">Установка</a>
+<a href="./#faq">Вопросы</a>
+<a href="kde.html">KDE</a>
+<a href="steam-deck.html">Steam Deck</a>
+<a href="compare.html">Сравнение</a>
+<a href="https://github.com/WallpaperEngineLover/we_manager">GitHub</a>
+<nav class="languages"><a href="../kde.html" lang="en" hreflang="en">English</a> <a href="../de/kde.html" lang="de" hreflang="de">Deutsch</a> <b>Русский</b> <a href="../zh/kde.html" lang="zh-CN" hreflang="zh-CN">简体中文</a></nav>
+</header>
+<main>
+<h1>Wallpaper Engine в KDE Plasma</h1>
+<p class="lead">Как поставить обои Wallpaper Engine в Plasma 6 с помощью WE Manager. Всё работает на Wayland, включая обои, реагирующие
+на мышь, несколько мониторов и HDR.</p>
+<img src="../img/desktop.webp" width="1920" height="1080" alt="Обои Wallpaper Engine в KDE Plasma за окном WE Manager">
+
+<h2>Настройка</h2>
+<ol>
+<li><b>Установите Wallpaper Engine в Steam.</b> Он должен быть куплен. Если Steam не даёт его установить, выберите версию Proton
+в разделе "Свойства", "Совместимость". Запускать его не нужно, требуются только файлы. В разделе бета-версий не должна быть выбрана бета.</li>
+<li><b>Установите WE Manager</b> из <a href="https://github.com/WallpaperEngineLover/we_manager/releases/latest">последнего релиза</a>: .rpm для Fedora, .deb для
+систем на основе Debian и Ubuntu, AppImage для Arch, openSUSE и остальных. Для Bazzite и других систем на основе образов берите
+<a href="steam-deck.html">Flatpak</a>.</li>
+<li><b>Запустите его и настройте движок.</b> Он скачает linux-wallpaperengine-kde и, спросив пароль, установит недостающие системные
+библиотеки. Во Flatpak движок уже внутри.</li>
+<li><b>Подпишитесь на обои</b> в разделе "Мастерская", пока Steam запущен, затем включите их из библиотеки.</li>
+<li><b>Включите "Запускать вместе с системой"</b> в настройках, чтобы обои появились и после следующего входа.</li>
+</ol>
+<p>В саму Plasma ничего добавлять не нужно: ни виджетов, ни плагинов обоев.</p>
+
+<h2>Что работает в Plasma</h2>
+<ul>
+<li>Обои - настоящая поверхность рабочего стола: их нет на панели задач и в переключателе окон, а команда "Показать рабочий стол" их не трогает.</li>
+<li>Обои следят за мышью и на Wayland, положение курсора сообщает KWin.</li>
+<li>Обои приостанавливаются за полноэкранными окнами, отдельно на каждом экране. В настройках можно добавить развёрнутые и активные окна.</li>
+<li>HDR, проверено на настоящем HDR-мониторе.</li>
+</ul>
+
+<h2>Частые проблемы</h2>
+<h3>Пропали значки рабочего стола</h3>
+<p>Обои рисуются поверх рабочего стола Plasma. Включите "Значки рабочего стола" в настройках WE Manager, чтобы значки из
+просмотра папки были видны поверх обоев. Они только отображаются, щелчки проходят сквозь них. Нужны Wayland и несколько системных пакетов
+(python3, GTK4, gtk4-layer-shell, pycairo). Если чего-то не хватает, настройки покажут нужную команду.</p>
+<h3>Не открывается контекстное меню рабочего стола</h3>
+<p>На Wayland веб-обои и интерактивные сцены перехватывают все щелчки. С любыми другими обоями меню открывается как обычно.</p>
+<h3>Обои не приостанавливаются за окнами</h3>
+<p>В Plasma 5 на Wayland это невозможно: KWin 5 не даёт скриптам нужный список окон. В Plasma 6 всё работает.</p>
+<h3>Plasma на X11</h3>
+<p>Пока проверяется только автоматическими тестами без реального экрана. Основной проверенный вариант - Wayland.</p>
+
+<h2>Другой способ: плагин для Plasma</h2>
+<p>Если вы хотите выбирать обои в настройках самой Plasma, посмотрите на плагин
+<a href="https://github.com/RainyPixel/wallpaper-engine-kde-plugin">Wallpaper Engine for KDE</a>. Различия показаны в
+<a href="compare.html">сравнении</a>.</p>
+</main>
+<footer>
+Открытый исходный код: <a href="https://github.com/WallpaperEngineLover/we_manager">WE Manager</a> (MIT) и <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde">linux-wallpaperengine-kde</a> (GPL-3.0), форк <a href="https://github.com/Almamu/linux-wallpaperengine">Almamu/linux-wallpaperengine</a>. Проект не связан с Wallpaper Engine и Valve.
+</footer>
+</body>
+</html>

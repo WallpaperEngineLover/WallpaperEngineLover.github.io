@@ -1,0 +1,76 @@
+WE Manager - 在 Linux 上使用 Wallpaper Engine 壁纸
+在 Linux 上播放 Wallpaper Engine 的场景、视频和网页壁纸。支持创意工坊浏览、壁纸库和播放列表，适用于 KDE Plasma、GNOME、Hyprland 等桌面。
+
+<h1>在 Linux 上使用 Wallpaper Engine 壁纸</h1>
+<p class="lead">WE Manager 可以浏览 Steam 创意工坊、管理你的壁纸库，并在桌面上播放场景、视频和网页壁纸。支持 KDE Plasma、GNOME、Hyprland、COSMIC、XFCE 和 Cinnamon，Wayland 和 X11 均可使用。</p>
+<div class="buttons">
+<a class="main" href="{APP}/releases/latest">下载</a>
+<a href="{APP}">GitHub 源代码</a>
+</div>
+<img src="{ROOT}img/desktop.webp" width="1920" height="1080" alt="KDE Plasma 上的 WE Manager，窗口后面正在播放 Wallpaper Engine 壁纸">
+
+<h2>功能</h2>
+<ul>
+<li><b>创意工坊：</b>在应用内筛选搜索、订阅、点赞和收藏。</li>
+<li><b>壁纸库：</b>文件夹、标签、备份，还可以在其他磁盘上添加更多壁纸库。</li>
+<li><b>多显示器：</b>每个屏幕一张壁纸、一张壁纸横跨所有屏幕，或在一个屏幕上显示多张壁纸。</li>
+<li><b>播放列表：</b>每个屏幕独立设置，支持定时切换、日间和夜间列表以及计划。</li>
+<li><b>壁纸设置：</b>壁纸自带的属性可实时调整，还有缩放、帧率限制、音量和图像滤镜。</li>
+<li><b>HDR：</b>通过 Wayland 色彩管理协议输出，已在 KDE Plasma 上用真实的 HDR 显示器验证。</li>
+<li><b>编辑器：</b>lwe-editor 可以打开和保存与 Wallpaper Engine 自带编辑器相同的项目。</li>
+</ul>
+<div class="shots">
+<figure><img src="{ROOT}img/library.webp" width="1280" height="800" loading="lazy" alt="带文件夹和筛选器的壁纸库"><figcaption>壁纸库</figcaption></figure>
+<figure><img src="{ROOT}img/details.webp" width="1280" height="800" loading="lazy" alt="单张壁纸的设置"><figcaption>壁纸设置</figcaption></figure>
+<figure><img src="{ROOT}img/playlists.webp" width="1280" height="800" loading="lazy" alt="播放列表"><figcaption>播放列表</figcaption></figure>
+<figure><img src="{ROOT}img/editor.webp" width="1920" height="1032" loading="lazy" alt="在 lwe-editor 中打开的场景壁纸"><figcaption>编辑器</figcaption></figure>
+</div>
+
+<h2 id="install">安装</h2>
+<ol>
+<li>通过 Steam 安装 Wallpaper Engine。壁纸和所需的资源文件都来自它。</li>
+<li>从<a href="{APP}/releases/latest">最新版本</a>下载 WE Manager：
+<ul>
+<li><b>Debian、Ubuntu、Mint、Zorin、Pop!_OS：</b>.deb</li>
+<li><b>Fedora：</b>.rpm</li>
+<li><b>Arch 及其他发行版：</b>AppImage</li>
+<li><b>Bazzite、Silverblue、SteamOS：</b>Flatpak，已内置引擎</li>
+</ul></li>
+<li>启动 WE Manager。首次启动时会引导你设置引擎，然后选择一张壁纸即可。</li>
+</ol>
+<p>在终端中安装 Flatpak（运行时需要 Flathub）：</p>
+<pre>curl -LO {APP}/releases/latest/download/we-manager.flatpak
+flatpak install --user we-manager.flatpak</pre>
+<p>分步教程：<a href="kde.html">KDE Plasma</a>、<a href="steam-deck.html">Steam Deck 和 Bazzite</a>。</p>
+<p>只需要命令行引擎？它的<a href="{ENGINE}#quick-start">快速入门</a>（英文）提供便携版。</p>
+
+<h2>支持的桌面环境</h2>
+<div class="scroll"><table>
+<tr><th>桌面环境</th><th>会话</th><th>状态</th></tr>
+<tr><td>KDE Plasma 6</td><td>Wayland</td><td>支持</td></tr>
+<tr><td>GNOME</td><td>Wayland</td><td>支持，需使用附带的 GNOME Shell 扩展</td></tr>
+<tr><td>Hyprland、COSMIC</td><td>Wayland</td><td>支持</td></tr>
+<tr><td>XFCE、Cinnamon</td><td>X11</td><td>支持</td></tr>
+<tr><td>Pantheon（elementary OS）</td><td>XWayland</td><td>支持，但壁纸会接收桌面上的点击</td></tr>
+<tr><td>sway、niri、X11 上的 KDE Plasma</td><td></td><td>仅通过无显示器的自动化测试</td></tr>
+</table></div>
+<p><a href="{ENGINE}#tested-distributions">已测试的发行版</a>包括 Fedora、Ubuntu、Debian、openSUSE、Arch、Manjaro、CachyOS、Linux Mint、Bazzite 和 SteamOS。</p>
+
+<h2 id="faq">常见问题</h2>
+<h3>Wallpaper Engine 能在 Linux 上使用吗？</h3>
+<p>Wallpaper Engine 没有官方 Linux 版本，但它的壁纸可以用开源引擎播放。WE Manager 是一款桌面应用，可以浏览创意工坊，并通过 linux-wallpaperengine-kde 播放壁纸。</p>
+<h3>需要购买 Wallpaper Engine 吗？</h3>
+<p>需要。壁纸来自它的 Steam 创意工坊，引擎也需要它附带的资源文件，所以必须通过 Steam 安装。请使用正式版，不要选择测试分支。</p>
+<h3>能在 KDE Plasma 的 Wayland 会话中使用吗？</h3>
+<p>可以，需要 Plasma 6。壁纸是真正的桌面层，不会出现在任务栏和窗口切换器中，响应鼠标的壁纸也能正常工作。在 Plasma 5 的 Wayland 会话中，壁纸被窗口遮住时不会暂停。</p>
+<h3>能在 GNOME 上使用吗？</h3>
+<p>可以。Wayland 上的 GNOME 需要一个 GNOME Shell 扩展，WE Manager 会帮你安装。安装后请注销并重新登录一次。</p>
+<h3>能在 Steam Deck 或 Bazzite 上使用吗？</h3>
+<p>可以，在桌面模式下使用。请选择 Flatpak，它已内置引擎，不会改动只读系统。SteamOS 是在模拟 Deck 配置的虚拟机中测试的。</p>
+<h3>支持哪些类型的壁纸？</h3>
+<p>场景、视频和网页壁纸。场景渲染以 Wallpaper Engine 2.9 为准，并用近 300 张创意工坊壁纸与其进行了对比。尚未支持的内容列在 <a href="{ENGINE}#limitations">Limitations</a>（英文）中。</p>
+<h3>玩游戏时壁纸会暂停吗？</h3>
+<p>会。默认情况下，有全屏窗口时壁纸会暂停。也可以设置为在窗口最大化或获得焦点时、使用电池时以及电脑空闲时暂停。</p>
+<h3>为什么桌面的右键菜单打不开？</h3>
+<p>在 Wayland 上，网页壁纸和可点击的场景会接收桌面上的所有鼠标点击。在 KDE Plasma、Hyprland 和 GNOME 上，其他壁纸会把点击留给桌面。</p>
+<p>还没决定用哪个项目？请看<a href="compare.html">对比</a>。</p>

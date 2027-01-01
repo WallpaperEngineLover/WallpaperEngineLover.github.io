@@ -1,0 +1,38 @@
+Wallpaper Engine на Linux: сравнение вариантов
+Сравнение WE Manager, linux-wallpaperengine от Almamu, linux-wallpaperengine от AzPepoze и плагина для KDE: окружения, функции и пакеты.
+
+<h1>Как запустить Wallpaper Engine на Linux</h1>
+<p class="lead">Четыре варианта с открытым кодом и сильные стороны каждого. Для всех нужен Wallpaper Engine из Steam.</p>
+<p class="note">Автор текста - разработчик WE Manager. Сведения о других проектах взяты из их собственных
+README на 1 января 2027 года, производительность не сравнивалась. Что-то неверно или устарело?
+<a href="{APP}/issues">Напишите нам</a>.</p>
+
+<h2>Что выбрать</h2>
+<ul>
+<li><b>Приложение, в котором есть всё, для большинства окружений:</b> <a href="{APP}">WE Manager</a> с linux-wallpaperengine-kde.</li>
+<li><b>Выбор обоев прямо в настройках Plasma:</b> плагин <a href="https://github.com/RainyPixel/wallpaper-engine-kde-plugin">Wallpaper Engine for KDE</a>.</li>
+<li><b>Исходный движок для командной строки, у которого намного больше звёзд на GitHub, чем у остальных:</b> <a href="https://github.com/Almamu/linux-wallpaperengine">Almamu/linux-wallpaperengine</a>.</li>
+<li><b>Пакеты в AUR уже сейчас или интерфейс на Qt:</b> <a href="https://github.com/AzPepoze/linux-wallpaperengine">AzPepoze/linux-wallpaperengine</a> и его <a href="https://github.com/AzPepoze/linux-wallpaperengine-gui">интерфейс</a>.</li>
+</ul>
+
+<h2>Подробное сравнение</h2>
+<div class="scroll"><table class="wide">
+<tr><th></th><th>WE Manager + linux-wallpaperengine-kde</th><th>Almamu</th><th>AzPepoze, движок + интерфейс</th><th>Wallpaper Engine for KDE (RainyPixel)</th></tr>
+<tr><th>Что это</th><td>Приложение и движок</td><td>Движок для командной строки, несколько интерфейсов от других авторов</td><td>Движок и отдельный интерфейс</td><td>Плагин обоев для Plasma</td></tr>
+<tr><th>Обои</th><td>Сцены, видео, веб</td><td>Сцены, видео, веб</td><td>Сцены, видео, веб</td><td>Сцены, видео, веб</td></tr>
+<tr><th>KDE Plasma</th><td>Поддерживается на Wayland, X11 только в автоматических тестах</td><td>Wayland через layer shell. X11 не работает, если фон рисует само окружение</td><td>Wayland "должно работать, ещё не проверено", X11 "может работать"</td><td>Plasma 6, основное назначение</td></tr>
+<tr><th>GNOME</th><td>Да, с расширением</td><td>Не указано</td><td>Да, с расширением (48-51)</td><td>Нет</td></tr>
+<tr><th>Hyprland</th><td>Да</td><td>Да, через layer shell</td><td>Да, проверено</td><td>Только веб-обои, отдельная программа</td></tr>
+<tr><th>Просмотр Мастерской</th><td>Да</td><td>Нет</td><td>Да, в интерфейсе</td><td>Не указано</td></tr>
+<tr><th>Плейлисты</th><td>Да, с расписанием, дневными и ночными списками</td><td>Не указано</td><td>Да, только случайный порядок</td><td>Настройки случайной смены</td></tr>
+<tr><th>Редактор обоев</th><td>Да</td><td>Нет</td><td>Не указано</td><td>Не указано</td></tr>
+<tr><th>Пакеты</th><td>.deb, .rpm, AppImage, Flatpak. В AUR пока нет</td><td>AUR, исходный код</td><td>AUR, .deb, AppImage, tar, .rpm для интерфейса</td><td>AUR, исходный код, устаревший RPM</td></tr>
+</table></div>
+
+<h2>Когда WE Manager не лучший выбор</h2>
+<ul>
+<li>Вам нужен пакет из AUR: он планируется, но его ещё нет.</li>
+<li>Вам не нужно приложение на Electron: используйте linux-wallpaperengine-kde из командной строки или один из других проектов.</li>
+<li>Вы хотите выбирать обои в настройках самой Plasma: именно это делает плагин для KDE.</li>
+</ul>
+<p>Старый проект catsout/wallpaper-engine-kde-plugin находится в архиве и ссылается на <a href="https://github.com/waywallen/waywallen">waywallen</a>, который в этом сравнении не участвует.</p>
