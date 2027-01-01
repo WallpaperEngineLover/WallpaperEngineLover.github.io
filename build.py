@@ -54,6 +54,8 @@ def page(name, title, description, body, data=None):
 <a class="name" href="./"><img src="img/icon.png" width="32" height="32" alt="">WE Manager</a>
 <a href="./#install">Install</a>
 <a href="./#faq">FAQ</a>
+<a href="kde.html">KDE</a>
+<a href="steam-deck.html">Steam Deck</a>
 <a href="compare.html">Compare</a>
 <a href="{APP}">GitHub</a>
 </header>
@@ -113,6 +115,7 @@ your desktop. KDE Plasma, GNOME, Hyprland, COSMIC, XFCE and Cinnamon, on Wayland
 <p>The Flatpak from a terminal (needs Flathub for the runtime):</p>
 <pre>curl -LO {APP}/releases/latest/download/we-manager.flatpak
 flatpak install --user we-manager.flatpak</pre>
+<p>Step by step: <a href="kde.html">KDE Plasma</a>, <a href="steam-deck.html">Steam Deck and Bazzite</a>.</p>
 <p>Only want the command line engine? Its <a href="{ENGINE}#quick-start">quick start</a> has a portable build.</p>
 
 <h2>Supported desktops</h2>
@@ -183,8 +186,98 @@ READMEs on January 1, 2027, they were not benchmarked against each other. Someth
 page('compare.html', 'Wallpaper Engine on Linux: the options compared',
      'WE Manager, Almamu linux-wallpaperengine, AzPepoze linux-wallpaperengine and the KDE plugin compared by desktop, features and packages.', compare)
 
+STEAM = '''<li><b>Install Wallpaper Engine in Steam.</b> You have to own it. If Steam does not let you install it, pick a Proton
+version under Properties, Compatibility. You do not have to run it, only its files are needed. Under Betas it has to say "None".</li>'''
+FLATPAK = f'''<pre>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+curl -LO {APP}/releases/latest/download/we-manager.flatpak
+flatpak install --user we-manager.flatpak</pre>'''
+
+kde = f'''
+<h1>Wallpaper Engine on KDE Plasma</h1>
+<p class="lead">How to get Wallpaper Engine wallpapers on Plasma 6, with WE Manager. Works on Wayland, including mouse-reactive
+wallpapers, several monitors and HDR.</p>
+<img src="img/desktop.webp" width="1920" height="1080" alt="A Wallpaper Engine wallpaper on KDE Plasma behind the WE Manager window">
+
+<h2>Setup</h2>
+<ol>
+{STEAM}
+<li><b>Install WE Manager</b> from the <a href="{APP}/releases/latest">latest release</a>: the .rpm on Fedora, the .deb on
+Debian and Ubuntu based systems, the AppImage on Arch, openSUSE and others. On Bazzite and other image-based systems take the
+<a href="steam-deck.html">Flatpak</a>.</li>
+<li><b>Start it and set up the engine.</b> It downloads linux-wallpaperengine-kde and installs missing system libraries after
+asking for your password. The Flatpak has the engine inside.</li>
+<li><b>Subscribe to a wallpaper</b> in the Workshop view while Steam is running, then play it from the library.</li>
+<li><b>Turn on autostart</b> in Settings, so the wallpaper is back after the next login.</li>
+</ol>
+<p>Nothing has to be added to Plasma itself, there is no widget or wallpaper plugin to install.</p>
+
+<h2>What works on Plasma</h2>
+<ul>
+<li>The wallpaper is a real desktop surface: not in the taskbar or the task switcher, and Show Desktop leaves it alone.</li>
+<li>Wallpapers follow the mouse on Wayland, the position comes from KWin.</li>
+<li>It pauses behind fullscreen windows, per screen. Maximized and focused windows can be added in Settings.</li>
+<li>HDR, checked on a real HDR monitor.</li>
+</ul>
+
+<h2>Common problems</h2>
+<h3>My desktop icons are gone</h3>
+<p>The wallpaper is drawn above Plasma's own desktop. Turn on "Desktop Icons" in WE Manager's Settings to
+show your Folder View icons above it. They are only shown, clicks pass through them. It needs Wayland and a few system packages
+(python3, GTK4, gtk4-layer-shell, pycairo), Settings shows the command when something is missing.</p>
+<h3>The right click menu of the desktop does not open</h3>
+<p>Web wallpapers and scenes you can click take all clicks on Wayland. With any other wallpaper the menu opens as usual.</p>
+<h3>It does not pause behind windows</h3>
+<p>On Plasma 5 with Wayland it cannot, KWin 5 does not give scripts the window list it needs. Plasma 6 is fine.</p>
+<h3>Plasma on X11</h3>
+<p>Only covered by automated headless tests so far. Wayland is the tested way.</p>
+
+<h2>Another way: a Plasma plugin</h2>
+<p>If you would rather pick wallpapers in Plasma's own wallpaper settings, look at the
+<a href="https://github.com/RainyPixel/wallpaper-engine-kde-plugin">Wallpaper Engine for KDE</a> plugin. The
+<a href="compare.html">comparison</a> shows the differences.</p>
+'''
+page('kde.html', 'Wallpaper Engine on KDE Plasma 6 (Wayland): setup',
+     'Set up Wallpaper Engine wallpapers on KDE Plasma 6 and Wayland, step by step, with fixes for desktop icons, right click and pausing.', kde)
+
+deck = f'''
+<h1>Wallpaper Engine on Steam Deck and Bazzite</h1>
+<p class="lead">SteamOS, Bazzite and Silverblue have a read-only system. The Flatpak of WE Manager has the wallpaper engine
+inside, so nothing has to be unlocked or layered.</p>
+<p class="note">Tested in virtual machines, for the Steam Deck in one shaped like it (1280x800, with a battery), not on a real Deck.
+If yours behaves differently, please <a href="{APP}/issues">open an issue</a>.</p>
+
+<h2>Setup</h2>
+<ol>
+<li><b>Switch to desktop mode.</b> On the Deck: Steam button, Power, Switch to Desktop. Game mode has no desktop, so there is no
+place for a wallpaper in it.</li>
+{STEAM}
+<li><b>Install the Flatpak</b> in a terminal (Konsole on the Deck):
+{FLATPAK}</li>
+<li><b>Start WE Manager</b> from the menu, or with <code>flatpak run io.github.WallpaperEngineLover.we_manager</code>.</li>
+<li><b>Subscribe to a wallpaper</b> in the Workshop view while Steam is running, then play it from the library.</li>
+</ol>
+
+<h2>Save battery</h2>
+<ul>
+<li>Settings, Performance has a <b>Steam Deck</b> and a <b>Battery saver</b> preset.</li>
+<li>A lower FPS limit can apply only on battery, or the wallpaper can pause on battery altogether.</li>
+<li>Wallpapers pause behind fullscreen windows by default, so they stay out of the way of a game in desktop mode.</li>
+</ul>
+
+<h2>Common problems</h2>
+<h3>NVIDIA on Bazzite</h3>
+<p>The Flatpak needs the NVIDIA graphics extension that matches your driver. WE Manager can install it, and warns when the
+engine draws on the CPU.</p>
+<h3>Desktop icons or the right click menu are missing</h3>
+<p>Both are explained in the <a href="kde.html">KDE Plasma guide</a>.</p>
+<h3>Updates</h3>
+<p>WE Manager tells you about a new version. Download the new .flatpak and install it the same way, the engine is updated with it.</p>
+'''
+page('steam-deck.html', 'Wallpaper Engine on Steam Deck, SteamOS and Bazzite',
+     'Run Wallpaper Engine wallpapers on the Steam Deck desktop, SteamOS and Bazzite with a Flatpak, without unlocking the read-only system.', deck)
+
 with open('sitemap.xml', 'w') as out:
     out.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-              f'<url><loc>{SITE}</loc></url>\n<url><loc>{SITE}compare.html</loc></url>\n</urlset>\n')
+              + ''.join(f'<url><loc>{SITE}{name}</loc></url>\n' for name in ('', 'kde.html', 'steam-deck.html', 'compare.html')) + '</urlset>\n')
 with open('robots.txt', 'w') as out:
     out.write(f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')

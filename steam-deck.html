@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallpaper Engine on Steam Deck, SteamOS and Bazzite</title>
+<meta name="description" content="Run Wallpaper Engine wallpapers on the Steam Deck desktop, SteamOS and Bazzite with a Flatpak, without unlocking the read-only system.">
+<link rel="canonical" href="https://wallpaperenginelover.github.io/steam-deck.html">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wallpaper Engine on Steam Deck, SteamOS and Bazzite">
+<meta property="og:description" content="Run Wallpaper Engine wallpapers on the Steam Deck desktop, SteamOS and Bazzite with a Flatpak, without unlocking the read-only system.">
+<meta property="og:url" content="https://wallpaperenginelover.github.io/steam-deck.html">
+<meta property="og:image" content="https://wallpaperenginelover.github.io/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+<a class="name" href="./"><img src="img/icon.png" width="32" height="32" alt="">WE Manager</a>
+<a href="./#install">Install</a>
+<a href="./#faq">FAQ</a>
+<a href="kde.html">KDE</a>
+<a href="steam-deck.html">Steam Deck</a>
+<a href="compare.html">Compare</a>
+<a href="https://github.com/WallpaperEngineLover/we_manager">GitHub</a>
+</header>
+<main>
+<h1>Wallpaper Engine on Steam Deck and Bazzite</h1>
+<p class="lead">SteamOS, Bazzite and Silverblue have a read-only system. The Flatpak of WE Manager has the wallpaper engine
+inside, so nothing has to be unlocked or layered.</p>
+<p class="note">Tested in virtual machines, for the Steam Deck in one shaped like it (1280x800, with a battery), not on a real Deck.
+If yours behaves differently, please <a href="https://github.com/WallpaperEngineLover/we_manager/issues">open an issue</a>.</p>
+
+<h2>Setup</h2>
+<ol>
+<li><b>Switch to desktop mode.</b> On the Deck: Steam button, Power, Switch to Desktop. Game mode has no desktop, so there is no
+place for a wallpaper in it.</li>
+<li><b>Install Wallpaper Engine in Steam.</b> You have to own it. If Steam does not let you install it, pick a Proton
+version under Properties, Compatibility. You do not have to run it, only its files are needed. Under Betas it has to say "None".</li>
+<li><b>Install the Flatpak</b> in a terminal (Konsole on the Deck):
+<pre>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+curl -LO https://github.com/WallpaperEngineLover/we_manager/releases/latest/download/we-manager.flatpak
+flatpak install --user we-manager.flatpak</pre></li>
+<li><b>Start WE Manager</b> from the menu, or with <code>flatpak run io.github.WallpaperEngineLover.we_manager</code>.</li>
+<li><b>Subscribe to a wallpaper</b> in the Workshop view while Steam is running, then play it from the library.</li>
+</ol>
+
+<h2>Save battery</h2>
+<ul>
+<li>Settings, Performance has a <b>Steam Deck</b> and a <b>Battery saver</b> preset.</li>
+<li>A lower FPS limit can apply only on battery, or the wallpaper can pause on battery altogether.</li>
+<li>Wallpapers pause behind fullscreen windows by default, so they stay out of the way of a game in desktop mode.</li>
+</ul>
+
+<h2>Common problems</h2>
+<h3>NVIDIA on Bazzite</h3>
+<p>The Flatpak needs the NVIDIA graphics extension that matches your driver. WE Manager can install it, and warns when the
+engine draws on the CPU.</p>
+<h3>Desktop icons or the right click menu are missing</h3>
+<p>Both are explained in the <a href="kde.html">KDE Plasma guide</a>.</p>
+<h3>Updates</h3>
+<p>WE Manager tells you about a new version. Download the new .flatpak and install it the same way, the engine is updated with it.</p>
+</main>
+<footer>
+Open source: <a href="https://github.com/WallpaperEngineLover/we_manager">WE Manager</a> (MIT) and <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde">linux-wallpaperengine-kde</a> (GPL-3.0), a fork of
+<a href="https://github.com/Almamu/linux-wallpaperengine">Almamu/linux-wallpaperengine</a>.
+Not affiliated with Wallpaper Engine or Valve.
+</footer>
+</body>
+</html>

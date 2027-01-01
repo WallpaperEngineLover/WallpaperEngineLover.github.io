@@ -25,5 +25,7 @@ figcaption { margin-top: 6px; }
 table { border-collapse: collapse; width: 100%; font-size: .94rem; }
 th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); }
 .wide { min-width: 860px; }
+code { overflow-wrap: anywhere; }
+pre code { overflow-wrap: normal; }
 pre { background: var(--card); padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .88rem; }
 footer { margin-top: 64px; padding-top: 18px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--dim); font-size: .92rem; }
