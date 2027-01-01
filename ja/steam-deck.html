@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam Deck、SteamOS、Bazzite で Wallpaper Engine の壁紙を使う</title>
+<meta name="description" content="Flatpak を使って、Steam Deck のデスクトップモード、SteamOS、Bazzite で Wallpaper Engine の壁紙を表示。読み取り専用システムの解除は不要です。">
+<link rel="canonical" href="https://wallpaperenginelover.github.io/ja/steam-deck.html">
+<link rel="alternate" hreflang="en" href="https://wallpaperenginelover.github.io/steam-deck.html">
+<link rel="alternate" hreflang="de" href="https://wallpaperenginelover.github.io/de/steam-deck.html">
+<link rel="alternate" hreflang="ru" href="https://wallpaperenginelover.github.io/ru/steam-deck.html">
+<link rel="alternate" hreflang="zh-CN" href="https://wallpaperenginelover.github.io/zh/steam-deck.html">
+<link rel="alternate" hreflang="ja" href="https://wallpaperenginelover.github.io/ja/steam-deck.html">
+<link rel="alternate" hreflang="ko" href="https://wallpaperenginelover.github.io/ko/steam-deck.html">
+<link rel="alternate" hreflang="x-default" href="https://wallpaperenginelover.github.io/steam-deck.html">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Steam Deck、SteamOS、Bazzite で Wallpaper Engine の壁紙を使う">
+<meta property="og:description" content="Flatpak を使って、Steam Deck のデスクトップモード、SteamOS、Bazzite で Wallpaper Engine の壁紙を表示。読み取り専用システムの解除は不要です。">
+<meta property="og:url" content="https://wallpaperenginelover.github.io/ja/steam-deck.html">
+<meta property="og:image" content="https://wallpaperenginelover.github.io/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+<a class="name" href="./"><img src="../img/icon.png" width="32" height="32" alt="">WE Manager</a>
+<a href="./#install">インストール</a>
+<a href="./#faq">質問</a>
+<a href="kde.html">KDE</a>
+<a href="steam-deck.html">Steam Deck</a>
+<a href="compare.html">比較</a>
+<a href="https://github.com/WallpaperEngineLover/we_manager">GitHub</a>
+<nav class="languages"><a href="../steam-deck.html" lang="en" hreflang="en">English</a> <a href="../de/steam-deck.html" lang="de" hreflang="de">Deutsch</a> <a href="../ru/steam-deck.html" lang="ru" hreflang="ru">Русский</a> <a href="../zh/steam-deck.html" lang="zh-CN" hreflang="zh-CN">简体中文</a> <b>日本語</b> <a href="../ko/steam-deck.html" lang="ko" hreflang="ko">한국어</a></nav>
+</header>
+<main>
+<h1>Steam Deck と Bazzite で Wallpaper Engine の壁紙を使う</h1>
+<p class="lead">SteamOS、Bazzite、Silverblue のシステムは読み取り専用です。WE Manager の Flatpak には壁紙エンジンが同梱されているので、システムのロック解除もパッケージの追加も必要ありません。</p>
+<p class="note">いずれも仮想マシンでテストしました。Steam Deck は構成を似せた仮想マシン（1280x800、バッテリーあり）で、実機では試していません。お使いの環境で動作が違う場合は、<a href="https://github.com/WallpaperEngineLover/we_manager/issues">issue でお知らせください</a>。</p>
+
+<h2>設定手順</h2>
+<ol>
+<li><b>デスクトップモードに切り替えます。</b>Deck では Steam ボタンを押し、「電源」からデスクトップに切り替えます。ゲームモードにはデスクトップがないため、壁紙は表示できません。</li>
+<li><b>Steam で Wallpaper Engine をインストールします。</b>購入済みである必要があります。インストールできない場合は、「プロパティ」の「互換性」で Proton のバージョンを選んでください。起動する必要はなく、ファイルだけを使います。ベータ版は選択しないでください。</li>
+<li><b>Flatpak をインストールします。</b>ターミナル（Deck では Konsole）で次を実行します。
+<pre>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+curl -LO https://github.com/WallpaperEngineLover/we_manager/releases/latest/download/we-manager.flatpak
+flatpak install --user we-manager.flatpak</pre></li>
+<li><b>WE Manager を起動します。</b>メニューから、または <code>flatpak run io.github.WallpaperEngineLover.we_manager</code> で起動します。</li>
+<li><b>壁紙をサブスクライブします。</b>Steam を起動した状態で「ワークショップ」画面から行い、その後ライブラリから再生します。</li>
+</ol>
+
+<h2>バッテリーを節約する</h2>
+<ul>
+<li>「設定」の「パフォーマンス」に <b>Steam Deck</b> と<b>省電力</b>のプリセットがあります。</li>
+<li>バッテリー使用時だけ FPS 制限を下げたり、壁紙を完全に一時停止したりできます。</li>
+<li>初期設定ではフルスクリーンのウィンドウがあると壁紙が一時停止するので、デスクトップモードでのゲームの邪魔になりません。</li>
+</ul>
+
+<h2>よくある問題</h2>
+<h3>Bazzite で NVIDIA を使っている場合</h3>
+<p>Flatpak には、ドライバーと同じバージョンの NVIDIA グラフィックス拡張が必要です。WE Manager からインストールでき、エンジンが CPU で描画しているときは警告が出ます。</p>
+<h3>デスクトップアイコンや右クリックメニューが出ない</h3>
+<p>どちらも <a href="kde.html">KDE Plasma の説明</a>で解説しています。</p>
+<h3>更新</h3>
+<p>新しいバージョンが出ると WE Manager が知らせます。新しい .flatpak をダウンロードして同じ方法でインストールすると、エンジンも一緒に更新されます。</p>
+</main>
+<footer>
+オープンソース：<a href="https://github.com/WallpaperEngineLover/we_manager">WE Manager</a>（MIT）と <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde">linux-wallpaperengine-kde</a>（GPL-3.0、<a href="https://github.com/Almamu/linux-wallpaperengine">Almamu/linux-wallpaperengine</a> のフォーク）。Wallpaper Engine および Valve とは関係ありません。
+</footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux で Wallpaper Engine の壁紙を使う方法の比較</title>
+<meta name="description" content="WE Manager、Almamu 版 linux-wallpaperengine、AzPepoze 版 linux-wallpaperengine、KDE プラグインを、対応デスクトップ、機能、パッケージで比較します。">
+<link rel="canonical" href="https://wallpaperenginelover.github.io/ja/compare.html">
+<link rel="alternate" hreflang="en" href="https://wallpaperenginelover.github.io/compare.html">
+<link rel="alternate" hreflang="de" href="https://wallpaperenginelover.github.io/de/compare.html">
+<link rel="alternate" hreflang="ru" href="https://wallpaperenginelover.github.io/ru/compare.html">
+<link rel="alternate" hreflang="zh-CN" href="https://wallpaperenginelover.github.io/zh/compare.html">
+<link rel="alternate" hreflang="ja" href="https://wallpaperenginelover.github.io/ja/compare.html">
+<link rel="alternate" hreflang="ko" href="https://wallpaperenginelover.github.io/ko/compare.html">
+<link rel="alternate" hreflang="x-default" href="https://wallpaperenginelover.github.io/compare.html">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Linux で Wallpaper Engine の壁紙を使う方法の比較">
+<meta property="og:description" content="WE Manager、Almamu 版 linux-wallpaperengine、AzPepoze 版 linux-wallpaperengine、KDE プラグインを、対応デスクトップ、機能、パッケージで比較します。">
+<meta property="og:url" content="https://wallpaperenginelover.github.io/ja/compare.html">
+<meta property="og:image" content="https://wallpaperenginelover.github.io/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+<a class="name" href="./"><img src="../img/icon.png" width="32" height="32" alt="">WE Manager</a>
+<a href="./#install">インストール</a>
+<a href="./#faq">質問</a>
+<a href="kde.html">KDE</a>
+<a href="steam-deck.html">Steam Deck</a>
+<a href="compare.html">比較</a>
+<a href="https://github.com/WallpaperEngineLover/we_manager">GitHub</a>
+<nav class="languages"><a href="../compare.html" lang="en" hreflang="en">English</a> <a href="../de/compare.html" lang="de" hreflang="de">Deutsch</a> <a href="../ru/compare.html" lang="ru" hreflang="ru">Русский</a> <a href="../zh/compare.html" lang="zh-CN" hreflang="zh-CN">简体中文</a> <b>日本語</b> <a href="../ko/compare.html" lang="ko" hreflang="ko">한국어</a></nav>
+</header>
+<main>
+<h1>Linux で Wallpaper Engine の壁紙を使う方法</h1>
+<p class="lead">オープンソースの 4 つの選択肢と、それぞれの得意分野です。どれも Steam の Wallpaper Engine が必要です。</p>
+<p class="note">WE Manager の開発者が書いています。ほかのプロジェクトの情報は 2027 年 1 月 1 日時点の各 README によるもので、性能の比較はしていません。間違いや古い情報があれば、<a href="https://github.com/WallpaperEngineLover/we_manager/issues">issue でお知らせください</a>。</p>
+
+<h2>どれを選ぶか</h2>
+<ul>
+<li><b>多くのデスクトップで使える、全部入りのアプリ：</b><a href="https://github.com/WallpaperEngineLover/we_manager">WE Manager</a> と linux-wallpaperengine-kde。</li>
+<li><b>Plasma 自体の壁紙設定から選びたい：</b><a href="https://github.com/RainyPixel/wallpaper-engine-kde-plugin">Wallpaper Engine for KDE</a> プラグイン。</li>
+<li><b>元祖のコマンドラインエンジン。GitHub のスター数は 4 つの中で飛び抜けて多い：</b><a href="https://github.com/Almamu/linux-wallpaperengine">Almamu/linux-wallpaperengine</a>。</li>
+<li><b>今すぐ AUR から入れたい、または Qt の GUI がいい：</b><a href="https://github.com/AzPepoze/linux-wallpaperengine">AzPepoze/linux-wallpaperengine</a> とその <a href="https://github.com/AzPepoze/linux-wallpaperengine-gui">GUI</a>。</li>
+</ul>
+
+<h2>項目ごとの比較</h2>
+<div class="scroll"><table class="wide">
+<tr><th></th><th>WE Manager + linux-wallpaperengine-kde</th><th>Almamu</th><th>AzPepoze エンジン + GUI</th><th>Wallpaper Engine for KDE（RainyPixel）</th></tr>
+<tr><th>種類</th><td>デスクトップアプリとエンジン</td><td>コマンドラインエンジン、GUI は第三者製が複数</td><td>エンジンと別の GUI</td><td>Plasma の壁紙プラグイン</td></tr>
+<tr><th>壁紙</th><td>シーン、動画、ウェブ</td><td>シーン、動画、ウェブ</td><td>シーン、動画、ウェブ</td><td>シーン、動画、ウェブ</td></tr>
+<tr><th>KDE Plasma</th><td>Wayland に対応、X11 は自動テストのみ</td><td>Wayland は layer shell で対応。デスクトップが背景を描く X11 環境は非対応</td><td>Wayland は「動くはず、未テスト」、X11 は「動くかもしれない」</td><td>Plasma 6、主な対象</td></tr>
+<tr><th>GNOME</th><td>対応、拡張機能が必要</td><td>記載なし</td><td>対応、拡張機能が必要（48-51）</td><td>非対応</td></tr>
+<tr><th>Hyprland</th><td>対応</td><td>対応、layer shell 経由</td><td>対応、テスト済み</td><td>ウェブ壁紙のみ、別プログラム</td></tr>
+<tr><th>ワークショップの閲覧</th><td>可能</td><td>不可</td><td>可能、GUI で</td><td>記載なし</td></tr>
+<tr><th>プレイリスト</th><td>あり、スケジュールと昼用・夜用リスト付き</td><td>記載なし</td><td>あり、ランダム順のみ</td><td>ランダム切り替えの設定</td></tr>
+<tr><th>壁紙エディター</th><td>あり</td><td>なし</td><td>記載なし</td><td>記載なし</td></tr>
+<tr><th>パッケージ</th><td>.deb、.rpm、AppImage、Flatpak。AUR はまだなし</td><td>AUR、ソース</td><td>AUR、.deb、AppImage、tar、GUI は .rpm も</td><td>AUR、ソース、古い RPM</td></tr>
+</table></div>
+
+<h2>WE Manager が向いていない場合</h2>
+<ul>
+<li>AUR パッケージが欲しい：予定はありますが、まだありません。</li>
+<li>Electron アプリを避けたい：linux-wallpaperengine-kde をコマンドラインで使うか、ほかのプロジェクトを選んでください。</li>
+<li>Plasma 自体の壁紙設定から選びたい：KDE プラグインがまさにそのためのものです。</li>
+</ul>
+<p>以前からある catsout/wallpaper-engine-kde-plugin はアーカイブされ、<a href="https://github.com/waywallen/waywallen">waywallen</a> を案内しています。waywallen はこの比較に含まれていません。</p>
+</main>
+<footer>
+オープンソース：<a href="https://github.com/WallpaperEngineLover/we_manager">WE Manager</a>（MIT）と <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde">linux-wallpaperengine-kde</a>（GPL-3.0、<a href="https://github.com/Almamu/linux-wallpaperengine">Almamu/linux-wallpaperengine</a> のフォーク）。Wallpaper Engine および Valve とは関係ありません。
+</footer>
+</body>
+</html>

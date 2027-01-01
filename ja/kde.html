@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KDE Plasma 6（Wayland）で Wallpaper Engine の壁紙を使う方法</title>
+<meta name="description" content="KDE Plasma 6 と Wayland で Wallpaper Engine の壁紙を設定する手順。デスクトップアイコン、右クリック、一時停止の問題の解決方法も説明します。">
+<link rel="canonical" href="https://wallpaperenginelover.github.io/ja/kde.html">
+<link rel="alternate" hreflang="en" href="https://wallpaperenginelover.github.io/kde.html">
+<link rel="alternate" hreflang="de" href="https://wallpaperenginelover.github.io/de/kde.html">
+<link rel="alternate" hreflang="ru" href="https://wallpaperenginelover.github.io/ru/kde.html">
+<link rel="alternate" hreflang="zh-CN" href="https://wallpaperenginelover.github.io/zh/kde.html">
+<link rel="alternate" hreflang="ja" href="https://wallpaperenginelover.github.io/ja/kde.html">
+<link rel="alternate" hreflang="ko" href="https://wallpaperenginelover.github.io/ko/kde.html">
+<link rel="alternate" hreflang="x-default" href="https://wallpaperenginelover.github.io/kde.html">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KDE Plasma 6（Wayland）で Wallpaper Engine の壁紙を使う方法">
+<meta property="og:description" content="KDE Plasma 6 と Wayland で Wallpaper Engine の壁紙を設定する手順。デスクトップアイコン、右クリック、一時停止の問題の解決方法も説明します。">
+<meta property="og:url" content="https://wallpaperenginelover.github.io/ja/kde.html">
+<meta property="og:image" content="https://wallpaperenginelover.github.io/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+<a class="name" href="./"><img src="../img/icon.png" width="32" height="32" alt="">WE Manager</a>
+<a href="./#install">インストール</a>
+<a href="./#faq">質問</a>
+<a href="kde.html">KDE</a>
+<a href="steam-deck.html">Steam Deck</a>
+<a href="compare.html">比較</a>
+<a href="https://github.com/WallpaperEngineLover/we_manager">GitHub</a>
+<nav class="languages"><a href="../kde.html" lang="en" hreflang="en">English</a> <a href="../de/kde.html" lang="de" hreflang="de">Deutsch</a> <a href="../ru/kde.html" lang="ru" hreflang="ru">Русский</a> <a href="../zh/kde.html" lang="zh-CN" hreflang="zh-CN">简体中文</a> <b>日本語</b> <a href="../ko/kde.html" lang="ko" hreflang="ko">한국어</a></nav>
+</header>
+<main>
+<h1>KDE Plasma で Wallpaper Engine の壁紙を使う</h1>
+<p class="lead">WE Manager を使って Plasma 6 で Wallpaper Engine の壁紙を表示する方法です。Wayland で動作し、マウスに反応する壁紙、マルチモニター、HDR にも対応しています。</p>
+<img src="../img/desktop.webp" width="1920" height="1080" alt="KDE Plasma 上の Wallpaper Engine の壁紙と、その手前の WE Manager のウィンドウ">
+
+<h2>設定手順</h2>
+<ol>
+<li><b>Steam で Wallpaper Engine をインストールします。</b>購入済みである必要があります。インストールできない場合は、「プロパティ」の「互換性」で Proton のバージョンを選んでください。起動する必要はなく、ファイルだけを使います。ベータ版は選択しないでください。</li>
+<li><b>WE Manager をインストールします。</b><a href="https://github.com/WallpaperEngineLover/we_manager/releases/latest">最新リリース</a>から、Fedora は .rpm、Debian や Ubuntu 系は .deb、Arch や openSUSE などは AppImage を入手します。Bazzite などのイメージベースのシステムでは <a href="steam-deck.html">Flatpak</a> を使ってください。</li>
+<li><b>起動してエンジンを準備します。</b>linux-wallpaperengine-kde をダウンロードし、足りないシステムライブラリをパスワードの確認後にインストールします。Flatpak にはエンジンが同梱されています。</li>
+<li><b>壁紙をサブスクライブします。</b>Steam を起動した状態で「ワークショップ」画面から行い、その後ライブラリから再生します。</li>
+<li><b>設定で「システム起動時に起動」をオンにします。</b>次にログインしたときも壁紙が表示されます。</li>
+</ol>
+<p>Plasma 自体には何も追加しません。ウィジェットや壁紙プラグインのインストールは不要です。</p>
+
+<h2>Plasma で使える機能</h2>
+<ul>
+<li>壁紙は本物のデスクトップ面です。タスクバーやウィンドウの切り替えに現れず、「デスクトップを表示」の影響も受けません。</li>
+<li>Wayland でも壁紙がマウスを追いかけます。位置は KWin から取得します。</li>
+<li>フルスクリーンのウィンドウがあると、画面ごとに一時停止します。最大化したウィンドウとアクティブなウィンドウも設定で追加できます。</li>
+<li>HDR。実際の HDR モニターで確認済みです。</li>
+</ul>
+
+<h2>よくある問題</h2>
+<h3>デスクトップアイコンが消えた</h3>
+<p>壁紙は Plasma のデスクトップの上に描画されます。WE Manager の設定で「デスクトップアイコン」をオンにすると、フォルダビューのアイコンが壁紙の上に表示されます。表示だけで、クリックは下に通ります。Wayland といくつかのシステムパッケージ（python3、GTK4、gtk4-layer-shell、pycairo）が必要で、足りない場合は設定画面にコマンドが表示されます。</p>
+<h3>デスクトップの右クリックメニューが開かない</h3>
+<p>Wayland では、ウェブ壁紙とクリックできるシーンがすべてのクリックを受け取ります。それ以外の壁紙なら、メニューはいつもどおり開きます。</p>
+<h3>ウィンドウに隠れても一時停止しない</h3>
+<p>Plasma 5 の Wayland ではできません。KWin 5 が必要なウィンドウ一覧をスクリプトに渡さないためです。Plasma 6 では問題ありません。</p>
+<h3>X11 の Plasma</h3>
+<p>今のところ画面なしの自動テストのみです。十分にテストしているのは Wayland です。</p>
+
+<h2>別の方法：Plasma プラグイン</h2>
+<p>Plasma 自体の壁紙設定から選びたい場合は、<a href="https://github.com/RainyPixel/wallpaper-engine-kde-plugin">Wallpaper Engine for KDE</a> プラグインがあります。違いは<a href="compare.html">比較</a>をご覧ください。</p>
+</main>
+<footer>
+オープンソース：<a href="https://github.com/WallpaperEngineLover/we_manager">WE Manager</a>（MIT）と <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde">linux-wallpaperengine-kde</a>（GPL-3.0、<a href="https://github.com/Almamu/linux-wallpaperengine">Almamu/linux-wallpaperengine</a> のフォーク）。Wallpaper Engine および Valve とは関係ありません。
+</footer>
+</body>
+</html>

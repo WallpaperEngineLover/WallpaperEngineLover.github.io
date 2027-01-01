@@ -1,0 +1,76 @@
+WE Manager - Linux에서 Wallpaper Engine 배경화면 사용하기
+Linux에서 Wallpaper Engine의 장면, 동영상, 웹 배경화면을 재생하세요. 창작마당 탐색, 라이브러리, 재생 목록을 지원하며 KDE Plasma, GNOME, Hyprland 등에서 작동합니다.
+
+<h1>Linux에서 Wallpaper Engine 배경화면 사용하기</h1>
+<p class="lead">WE Manager는 Steam 창작마당을 탐색하고, 라이브러리를 관리하고, 장면, 동영상, 웹 배경화면을 바탕 화면에 재생합니다. KDE Plasma, GNOME, Hyprland, COSMIC, XFCE, Cinnamon을 지원하며 Wayland와 X11에서 모두 쓸 수 있습니다.</p>
+<div class="buttons">
+<a class="main" href="{APP}/releases/latest">다운로드</a>
+<a href="{APP}">GitHub 소스 코드</a>
+</div>
+<img src="{ROOT}img/desktop.webp" width="1920" height="1080" alt="KDE Plasma에서 실행 중인 WE Manager와 그 뒤에서 재생되는 Wallpaper Engine 배경화면">
+
+<h2>주요 기능</h2>
+<ul>
+<li><b>창작마당:</b> 앱에서 바로 필터로 검색하고, 구독하고, 추천하고, 즐겨찾기에 추가합니다.</li>
+<li><b>라이브러리:</b> 폴더, 태그, 백업은 물론 다른 디스크에 라이브러리를 추가할 수 있습니다.</li>
+<li><b>다중 모니터:</b> 화면마다 다른 배경화면, 모든 화면에 걸친 배경화면 하나, 또는 한 화면에 여러 배경화면을 표시합니다.</li>
+<li><b>재생 목록:</b> 화면별로 설정하며 타이머, 낮과 밤 목록, 일정을 지원합니다.</li>
+<li><b>배경화면 설정:</b> 배경화면 자체 속성이 실시간으로 바뀌고, 크기 조정, FPS 제한, 음량, 이미지 필터도 조절할 수 있습니다.</li>
+<li><b>HDR:</b> Wayland 색상 관리 프로토콜로 출력하며, KDE Plasma에서 실제 HDR 모니터로 확인했습니다.</li>
+<li><b>편집기:</b> lwe-editor는 Wallpaper Engine 자체 편집기와 같은 프로젝트를 열고 저장합니다.</li>
+</ul>
+<div class="shots">
+<figure><img src="{ROOT}img/library.webp" width="1280" height="800" loading="lazy" alt="폴더와 필터가 있는 배경화면 라이브러리"><figcaption>라이브러리</figcaption></figure>
+<figure><img src="{ROOT}img/details.webp" width="1280" height="800" loading="lazy" alt="배경화면 하나의 설정"><figcaption>배경화면 설정</figcaption></figure>
+<figure><img src="{ROOT}img/playlists.webp" width="1280" height="800" loading="lazy" alt="재생 목록"><figcaption>재생 목록</figcaption></figure>
+<figure><img src="{ROOT}img/editor.webp" width="1920" height="1032" loading="lazy" alt="lwe-editor에서 연 장면 배경화면"><figcaption>편집기</figcaption></figure>
+</div>
+
+<h2 id="install">설치</h2>
+<ol>
+<li>Steam에서 Wallpaper Engine을 설치합니다. 배경화면과 필요한 에셋을 여기에서 가져옵니다.</li>
+<li><a href="{APP}/releases/latest">최신 릴리스</a>에서 WE Manager를 받습니다.
+<ul>
+<li><b>Debian, Ubuntu, Mint, Zorin, Pop!_OS:</b> .deb</li>
+<li><b>Fedora:</b> .rpm</li>
+<li><b>Arch 및 기타:</b> AppImage</li>
+<li><b>Bazzite, Silverblue, SteamOS:</b> Flatpak(엔진 포함)</li>
+</ul></li>
+<li>실행합니다. 처음 실행하면 엔진 설정을 안내하며, 그다음 배경화면을 고르면 됩니다.</li>
+</ol>
+<p>터미널에서 Flatpak을 설치하는 방법(런타임에 Flathub가 필요합니다):</p>
+<pre>curl -LO {APP}/releases/latest/download/we-manager.flatpak
+flatpak install --user we-manager.flatpak</pre>
+<p>단계별 안내: <a href="kde.html">KDE Plasma</a>, <a href="steam-deck.html">Steam Deck 및 Bazzite</a>.</p>
+<p>명령줄 엔진만 필요하다면 <a href="{ENGINE}#quick-start">빠른 시작</a>(영어)에서 포터블 빌드를 받을 수 있습니다.</p>
+
+<h2>지원하는 데스크톱</h2>
+<div class="scroll"><table>
+<tr><th>데스크톱</th><th>세션</th><th>상태</th></tr>
+<tr><td>KDE Plasma 6</td><td>Wayland</td><td>지원</td></tr>
+<tr><td>GNOME</td><td>Wayland</td><td>지원, 함께 제공되는 GNOME Shell 확장 사용</td></tr>
+<tr><td>Hyprland, COSMIC</td><td>Wayland</td><td>지원</td></tr>
+<tr><td>XFCE, Cinnamon</td><td>X11</td><td>지원</td></tr>
+<tr><td>Pantheon(elementary OS)</td><td>XWayland</td><td>지원, 바탕 화면 클릭은 배경화면이 받음</td></tr>
+<tr><td>sway, niri, X11의 KDE Plasma</td><td></td><td>화면 없는 자동 테스트만 진행</td></tr>
+</table></div>
+<p><a href="{ENGINE}#tested-distributions">테스트한 배포판</a>에는 Fedora, Ubuntu, Debian, openSUSE, Arch, Manjaro, CachyOS, Linux Mint, Bazzite, SteamOS가 있습니다.</p>
+
+<h2 id="faq">자주 묻는 질문</h2>
+<h3>Wallpaper Engine을 Linux에서 쓸 수 있나요?</h3>
+<p>Wallpaper Engine의 공식 Linux 버전은 없지만, 배경화면은 오픈 소스 엔진으로 재생할 수 있습니다. WE Manager는 창작마당을 탐색하고 linux-wallpaperengine-kde로 배경화면을 재생하는 데스크톱 앱입니다.</p>
+<h3>Wallpaper Engine을 구매해야 하나요?</h3>
+<p>네. 배경화면은 Steam 창작마당에서 가져오고 엔진에는 함께 제공되는 에셋이 필요하므로 Steam으로 설치해야 합니다. 베타가 아닌 일반 버전을 사용하세요.</p>
+<h3>KDE Plasma의 Wayland에서 작동하나요?</h3>
+<p>네, Plasma 6에서 작동합니다. 배경화면이 실제 바탕 화면 영역으로 표시되므로 작업 표시줄과 창 전환기에 나타나지 않으며, 마우스에 반응하는 배경화면도 작동합니다. Plasma 5의 Wayland에서는 창에 가려져도 일시 정지되지 않습니다.</p>
+<h3>GNOME에서 작동하나요?</h3>
+<p>네. Wayland의 GNOME에는 GNOME Shell 확장이 필요하며 WE Manager가 대신 설치합니다. 설치한 뒤 한 번 로그아웃했다가 다시 로그인하세요.</p>
+<h3>Steam Deck이나 Bazzite에서 작동하나요?</h3>
+<p>네, 데스크톱 모드에서 작동합니다. Flatpak을 사용하세요. 엔진이 포함되어 있고 읽기 전용 시스템을 건드리지 않습니다. SteamOS는 Deck과 비슷하게 구성한 가상 머신에서 테스트했습니다.</p>
+<h3>어떤 종류의 배경화면을 지원하나요?</h3>
+<p>장면, 동영상, 웹 배경화면을 지원합니다. 장면 렌더링은 Wallpaper Engine 2.9를 따르며, 창작마당 배경화면 300개 가까이를 실제 프로그램과 비교했습니다. 아직 지원하지 않는 부분은 <a href="{ENGINE}#limitations">Limitations</a>(영어)에 정리되어 있습니다.</p>
+<h3>게임을 하는 동안 일시 정지되나요?</h3>
+<p>네, 기본적으로 전체 화면 창이 있으면 일시 정지됩니다. 최대화된 창이나 활성 창이 있을 때, 배터리를 사용할 때, PC를 쓰지 않을 때도 일시 정지하도록 설정할 수 있습니다.</p>
+<h3>바탕 화면의 오른쪽 클릭 메뉴가 왜 열리지 않나요?</h3>
+<p>Wayland에서는 웹 배경화면과 클릭할 수 있는 장면이 바탕 화면의 모든 마우스 클릭을 받습니다. 다른 배경화면은 KDE Plasma, Hyprland, GNOME에서 클릭을 바탕 화면으로 넘겨줍니다.</p>
+<p>어떤 프로젝트를 고를지 고민된다면 <a href="compare.html">비교</a>를 참고하세요.</p>

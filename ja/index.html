@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WE Manager - Linux で Wallpaper Engine の壁紙を使う</title>
+<meta name="description" content="Linux で Wallpaper Engine のシーン、動画、ウェブ壁紙を再生。ワークショップの閲覧、ライブラリ、プレイリストに対応。KDE Plasma、GNOME、Hyprland などで動作します。">
+<link rel="canonical" href="https://wallpaperenginelover.github.io/ja/">
+<link rel="alternate" hreflang="en" href="https://wallpaperenginelover.github.io/">
+<link rel="alternate" hreflang="de" href="https://wallpaperenginelover.github.io/de/">
+<link rel="alternate" hreflang="ru" href="https://wallpaperenginelover.github.io/ru/">
+<link rel="alternate" hreflang="zh-CN" href="https://wallpaperenginelover.github.io/zh/">
+<link rel="alternate" hreflang="ja" href="https://wallpaperenginelover.github.io/ja/">
+<link rel="alternate" hreflang="ko" href="https://wallpaperenginelover.github.io/ko/">
+<link rel="alternate" hreflang="x-default" href="https://wallpaperenginelover.github.io/">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WE Manager - Linux で Wallpaper Engine の壁紙を使う">
+<meta property="og:description" content="Linux で Wallpaper Engine のシーン、動画、ウェブ壁紙を再生。ワークショップの閲覧、ライブラリ、プレイリストに対応。KDE Plasma、GNOME、Hyprland などで動作します。">
+<meta property="og:url" content="https://wallpaperenginelover.github.io/ja/">
+<meta property="og:image" content="https://wallpaperenginelover.github.io/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "WE Manager", "operatingSystem": "Linux", "applicationCategory": "UtilitiesApplication", "url": "https://wallpaperenginelover.github.io/ja/", "downloadUrl": "https://github.com/WallpaperEngineLover/we_manager/releases/latest", "sameAs": "https://github.com/WallpaperEngineLover/we_manager", "license": "https://opensource.org/license/mit", "image": "https://wallpaperenginelover.github.io/img/social.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Wallpaper Engine は Linux で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "Wallpaper Engine に公式の Linux 版はありませんが、壁紙はオープンソースのエンジンで再生できます。WE Manager はワークショップを閲覧し、linux-wallpaperengine-kde で壁紙を再生するデスクトップアプリです。"}}, {"@type": "Question", "name": "Wallpaper Engine を購入する必要はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。壁紙は Steam ワークショップから取得し、エンジンには付属のアセットが必要なため、Steam でインストールしておく必要があります。ベータ版ではなく通常版を使ってください。"}}, {"@type": "Question", "name": "KDE Plasma の Wayland で動きますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、Plasma 6 で動きます。壁紙は本物のデスクトップ面として表示されるので、タスクバーやウィンドウの切り替えには現れません。マウスに反応する壁紙も動作します。Plasma 5 の Wayland では、ウィンドウに隠れても一時停止しません。"}}, {"@type": "Question", "name": "GNOME で動きますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。Wayland の GNOME では GNOME Shell 拡張機能が必要ですが、WE Manager がインストールします。その後、一度ログアウトしてログインし直してください。"}}, {"@type": "Question", "name": "Steam Deck や Bazzite で動きますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、デスクトップモードで動きます。Flatpak を使ってください。エンジンが同梱されており、読み取り専用のシステムには手を加えません。SteamOS は Deck に似せた仮想マシンでテストしました。"}}, {"@type": "Question", "name": "どの種類の壁紙が使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "シーン、動画、ウェブの壁紙です。シーンの描画は Wallpaper Engine 2.9 に合わせてあり、ワークショップの壁紙 300 点近くで本物と比較しました。未対応の部分は Limitations（英語）にまとめています。"}}, {"@type": "Question", "name": "ゲーム中は一時停止しますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、初期設定ではフルスクリーンのウィンドウがあると一時停止します。最大化したウィンドウやアクティブなウィンドウがあるとき、バッテリー使用時、PC を操作していないときにも一時停止するよう設定できます。"}}, {"@type": "Question", "name": "デスクトップの右クリックメニューが開かないのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "Wayland では、ウェブ壁紙とクリックできるシーンがデスクトップ上のクリックをすべて受け取ります。それ以外の壁紙では、KDE Plasma、Hyprland、GNOME ならクリックはデスクトップに届きます。"}}]}]}</script>
+</head>
+<body>
+<header>
+<a class="name" href="./"><img src="../img/icon.png" width="32" height="32" alt="">WE Manager</a>
+<a href="./#install">インストール</a>
+<a href="./#faq">質問</a>
+<a href="kde.html">KDE</a>
+<a href="steam-deck.html">Steam Deck</a>
+<a href="compare.html">比較</a>
+<a href="https://github.com/WallpaperEngineLover/we_manager">GitHub</a>
+<nav class="languages"><a href=".././" lang="en" hreflang="en">English</a> <a href="../de/" lang="de" hreflang="de">Deutsch</a> <a href="../ru/" lang="ru" hreflang="ru">Русский</a> <a href="../zh/" lang="zh-CN" hreflang="zh-CN">简体中文</a> <b>日本語</b> <a href="../ko/" lang="ko" hreflang="ko">한국어</a></nav>
+</header>
+<main>
+<h1>Linux で Wallpaper Engine の壁紙を使う</h1>
+<p class="lead">WE Manager は Steam ワークショップの閲覧、ライブラリの管理、シーン・動画・ウェブ壁紙のデスクトップ再生ができるアプリです。KDE Plasma、GNOME、Hyprland、COSMIC、XFCE、Cinnamon に対応し、Wayland と X11 の両方で使えます。</p>
+<div class="buttons">
+<a class="main" href="https://github.com/WallpaperEngineLover/we_manager/releases/latest">ダウンロード</a>
+<a href="https://github.com/WallpaperEngineLover/we_manager">GitHub のソースコード</a>
+</div>
+<img src="../img/desktop.webp" width="1920" height="1080" alt="KDE Plasma 上の WE Manager。後ろで Wallpaper Engine の壁紙が動いている">
+
+<h2>できること</h2>
+<ul>
+<li><b>ワークショップ：</b>フィルター付きの検索、サブスクライブ、高評価、お気に入り登録をアプリ内で行えます。</li>
+<li><b>ライブラリ：</b>フォルダ、タグ、バックアップ、別のディスク上の追加ライブラリに対応しています。</li>
+<li><b>マルチモニター：</b>画面ごとに別の壁紙、全画面にまたがる 1 枚の壁紙、1 画面に複数の壁紙を表示できます。</li>
+<li><b>プレイリスト：</b>画面ごとに設定でき、タイマー、昼用と夜用のリスト、スケジュールが使えます。</li>
+<li><b>壁紙の設定：</b>壁紙自身のプロパティはその場で反映されます。拡大縮小、FPS 制限、音量、画像フィルターも変更できます。</li>
+<li><b>HDR：</b>Wayland のカラーマネジメントプロトコルで出力します。KDE Plasma と実際の HDR モニターで確認済みです。</li>
+<li><b>エディター：</b>lwe-editor は Wallpaper Engine 付属のエディターと同じプロジェクトを開いて保存できます。</li>
+</ul>
+<div class="shots">
+<figure><img src="../img/library.webp" width="1280" height="800" loading="lazy" alt="フォルダとフィルターのある壁紙ライブラリ"><figcaption>ライブラリ</figcaption></figure>
+<figure><img src="../img/details.webp" width="1280" height="800" loading="lazy" alt="壁紙ごとの設定"><figcaption>壁紙の設定</figcaption></figure>
+<figure><img src="../img/playlists.webp" width="1280" height="800" loading="lazy" alt="プレイリスト"><figcaption>プレイリスト</figcaption></figure>
+<figure><img src="../img/editor.webp" width="1920" height="1032" loading="lazy" alt="lwe-editor で開いたシーン壁紙"><figcaption>エディター</figcaption></figure>
+</div>
+
+<h2 id="install">インストール</h2>
+<ol>
+<li>Steam で Wallpaper Engine をインストールします。壁紙と必要なアセットはここから読み込まれます。</li>
+<li><a href="https://github.com/WallpaperEngineLover/we_manager/releases/latest">最新リリース</a>から WE Manager を入手します。
+<ul>
+<li><b>Debian、Ubuntu、Mint、Zorin、Pop!_OS：</b>.deb</li>
+<li><b>Fedora：</b>.rpm</li>
+<li><b>Arch とその他：</b>AppImage</li>
+<li><b>Bazzite、Silverblue、SteamOS：</b>Flatpak（エンジン同梱）</li>
+</ul></li>
+<li>起動します。初回起動時にエンジンの準備を案内するので、あとは壁紙を選ぶだけです。</li>
+</ol>
+<p>ターミナルから Flatpak を入れる場合（ランタイムに Flathub が必要です）：</p>
+<pre>curl -LO https://github.com/WallpaperEngineLover/we_manager/releases/latest/download/we-manager.flatpak
+flatpak install --user we-manager.flatpak</pre>
+<p>手順の詳しい説明：<a href="kde.html">KDE Plasma</a>、<a href="steam-deck.html">Steam Deck と Bazzite</a>。</p>
+<p>コマンドラインのエンジンだけが必要な場合は、<a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde#quick-start">クイックスタート</a>（英語）にポータブル版があります。</p>
+
+<h2>対応デスクトップ</h2>
+<div class="scroll"><table>
+<tr><th>デスクトップ</th><th>セッション</th><th>状況</th></tr>
+<tr><td>KDE Plasma 6</td><td>Wayland</td><td>対応</td></tr>
+<tr><td>GNOME</td><td>Wayland</td><td>対応（付属の GNOME Shell 拡張機能を使用）</td></tr>
+<tr><td>Hyprland、COSMIC</td><td>Wayland</td><td>対応</td></tr>
+<tr><td>XFCE、Cinnamon</td><td>X11</td><td>対応</td></tr>
+<tr><td>Pantheon（elementary OS）</td><td>XWayland</td><td>対応（デスクトップへのクリックは壁紙が受け取ります）</td></tr>
+<tr><td>sway、niri、X11 の KDE Plasma</td><td></td><td>画面なしの自動テストのみ</td></tr>
+</table></div>
+<p><a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde#tested-distributions">テスト済みのディストリビューション</a>には Fedora、Ubuntu、Debian、openSUSE、Arch、Manjaro、CachyOS、Linux Mint、Bazzite、SteamOS などがあります。</p>
+
+<h2 id="faq">よくある質問</h2>
+<h3>Wallpaper Engine は Linux で使えますか？</h3>
+<p>Wallpaper Engine に公式の Linux 版はありませんが、壁紙はオープンソースのエンジンで再生できます。WE Manager はワークショップを閲覧し、linux-wallpaperengine-kde で壁紙を再生するデスクトップアプリです。</p>
+<h3>Wallpaper Engine を購入する必要はありますか？</h3>
+<p>はい。壁紙は Steam ワークショップから取得し、エンジンには付属のアセットが必要なため、Steam でインストールしておく必要があります。ベータ版ではなく通常版を使ってください。</p>
+<h3>KDE Plasma の Wayland で動きますか？</h3>
+<p>はい、Plasma 6 で動きます。壁紙は本物のデスクトップ面として表示されるので、タスクバーやウィンドウの切り替えには現れません。マウスに反応する壁紙も動作します。Plasma 5 の Wayland では、ウィンドウに隠れても一時停止しません。</p>
+<h3>GNOME で動きますか？</h3>
+<p>はい。Wayland の GNOME では GNOME Shell 拡張機能が必要ですが、WE Manager がインストールします。その後、一度ログアウトしてログインし直してください。</p>
+<h3>Steam Deck や Bazzite で動きますか？</h3>
+<p>はい、デスクトップモードで動きます。Flatpak を使ってください。エンジンが同梱されており、読み取り専用のシステムには手を加えません。SteamOS は Deck に似せた仮想マシンでテストしました。</p>
+<h3>どの種類の壁紙が使えますか？</h3>
+<p>シーン、動画、ウェブの壁紙です。シーンの描画は Wallpaper Engine 2.9 に合わせてあり、ワークショップの壁紙 300 点近くで本物と比較しました。未対応の部分は <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde#limitations">Limitations</a>（英語）にまとめています。</p>
+<h3>ゲーム中は一時停止しますか？</h3>
+<p>はい、初期設定ではフルスクリーンのウィンドウがあると一時停止します。最大化したウィンドウやアクティブなウィンドウがあるとき、バッテリー使用時、PC を操作していないときにも一時停止するよう設定できます。</p>
+<h3>デスクトップの右クリックメニューが開かないのはなぜですか？</h3>
+<p>Wayland では、ウェブ壁紙とクリックできるシーンがデスクトップ上のクリックをすべて受け取ります。それ以外の壁紙では、KDE Plasma、Hyprland、GNOME ならクリックはデスクトップに届きます。</p>
+<p>どのプロジェクトにするか迷っている場合は、<a href="compare.html">比較</a>をご覧ください。</p>
+</main>
+<footer>
+オープンソース：<a href="https://github.com/WallpaperEngineLover/we_manager">WE Manager</a>（MIT）と <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde">linux-wallpaperengine-kde</a>（GPL-3.0、<a href="https://github.com/Almamu/linux-wallpaperengine">Almamu/linux-wallpaperengine</a> のフォーク）。Wallpaper Engine および Valve とは関係ありません。
+</footer>
+</body>
+</html>

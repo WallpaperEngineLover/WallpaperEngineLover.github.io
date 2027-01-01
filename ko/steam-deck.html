@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steam Deck, SteamOS, Bazzite에서 Wallpaper Engine 배경화면 사용하기</title>
+<meta name="description" content="Flatpak으로 Steam Deck 데스크톱 모드, SteamOS, Bazzite에서 Wallpaper Engine 배경화면을 사용하세요. 읽기 전용 시스템을 잠금 해제할 필요가 없습니다.">
+<link rel="canonical" href="https://wallpaperenginelover.github.io/ko/steam-deck.html">
+<link rel="alternate" hreflang="en" href="https://wallpaperenginelover.github.io/steam-deck.html">
+<link rel="alternate" hreflang="de" href="https://wallpaperenginelover.github.io/de/steam-deck.html">
+<link rel="alternate" hreflang="ru" href="https://wallpaperenginelover.github.io/ru/steam-deck.html">
+<link rel="alternate" hreflang="zh-CN" href="https://wallpaperenginelover.github.io/zh/steam-deck.html">
+<link rel="alternate" hreflang="ja" href="https://wallpaperenginelover.github.io/ja/steam-deck.html">
+<link rel="alternate" hreflang="ko" href="https://wallpaperenginelover.github.io/ko/steam-deck.html">
+<link rel="alternate" hreflang="x-default" href="https://wallpaperenginelover.github.io/steam-deck.html">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Steam Deck, SteamOS, Bazzite에서 Wallpaper Engine 배경화면 사용하기">
+<meta property="og:description" content="Flatpak으로 Steam Deck 데스크톱 모드, SteamOS, Bazzite에서 Wallpaper Engine 배경화면을 사용하세요. 읽기 전용 시스템을 잠금 해제할 필요가 없습니다.">
+<meta property="og:url" content="https://wallpaperenginelover.github.io/ko/steam-deck.html">
+<meta property="og:image" content="https://wallpaperenginelover.github.io/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<header>
+<a class="name" href="./"><img src="../img/icon.png" width="32" height="32" alt="">WE Manager</a>
+<a href="./#install">설치</a>
+<a href="./#faq">질문</a>
+<a href="kde.html">KDE</a>
+<a href="steam-deck.html">Steam Deck</a>
+<a href="compare.html">비교</a>
+<a href="https://github.com/WallpaperEngineLover/we_manager">GitHub</a>
+<nav class="languages"><a href="../steam-deck.html" lang="en" hreflang="en">English</a> <a href="../de/steam-deck.html" lang="de" hreflang="de">Deutsch</a> <a href="../ru/steam-deck.html" lang="ru" hreflang="ru">Русский</a> <a href="../zh/steam-deck.html" lang="zh-CN" hreflang="zh-CN">简体中文</a> <a href="../ja/steam-deck.html" lang="ja" hreflang="ja">日本語</a> <b>한국어</b></nav>
+</header>
+<main>
+<h1>Steam Deck과 Bazzite에서 Wallpaper Engine 배경화면 사용하기</h1>
+<p class="lead">SteamOS, Bazzite, Silverblue는 시스템이 읽기 전용입니다. WE Manager의 Flatpak에는 배경화면 엔진이 포함되어 있어 시스템의 잠금을 해제하거나 패키지를 추가할 필요가 없습니다.</p>
+<p class="note">모두 가상 머신에서 테스트했습니다. Steam Deck은 비슷하게 구성한 가상 머신(1280x800, 배터리 포함)을 사용했으며 실제 기기에서는 테스트하지 않았습니다. 다르게 작동한다면 <a href="https://github.com/WallpaperEngineLover/we_manager/issues">이슈를 남겨 주세요</a>.</p>
+
+<h2>설정 방법</h2>
+<ol>
+<li><b>데스크톱 모드로 전환합니다.</b> Deck에서는 Steam 버튼을 누르고 전원 메뉴에서 데스크톱으로 전환하세요. 게임 모드에는 바탕 화면이 없어 배경화면을 표시할 수 없습니다.</li>
+<li><b>Steam에서 Wallpaper Engine을 설치합니다.</b> 구매한 상태여야 합니다. Steam에서 설치할 수 없다면 속성의 호환성에서 Proton 버전을 선택하세요. 실행할 필요는 없고 파일만 있으면 됩니다. 베타 버전은 선택하지 마세요.</li>
+<li><b>Flatpak을 설치합니다.</b> 터미널(Deck에서는 Konsole)에서 실행하세요.
+<pre>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+curl -LO https://github.com/WallpaperEngineLover/we_manager/releases/latest/download/we-manager.flatpak
+flatpak install --user we-manager.flatpak</pre></li>
+<li><b>WE Manager를 실행합니다.</b> 메뉴에서 열거나 <code>flatpak run io.github.WallpaperEngineLover.we_manager</code> 명령을 사용하세요.</li>
+<li><b>배경화면을 구독합니다.</b> Steam이 실행 중일 때 "창작마당" 화면에서 구독한 다음 라이브러리에서 재생하세요.</li>
+</ol>
+
+<h2>배터리 아끼기</h2>
+<ul>
+<li>설정의 성능에 <b>Steam Deck</b> 프리셋과 <b>배터리 절약</b> 프리셋이 있습니다.</li>
+<li>배터리를 사용할 때만 FPS 제한을 낮추거나 배경화면을 완전히 일시 정지할 수 있습니다.</li>
+<li>기본적으로 전체 화면 창이 있으면 배경화면이 일시 정지되므로 데스크톱 모드에서 게임을 할 때 방해되지 않습니다.</li>
+</ul>
+
+<h2>자주 겪는 문제</h2>
+<h3>Bazzite의 NVIDIA 그래픽 카드</h3>
+<p>Flatpak에는 드라이버 버전과 일치하는 NVIDIA 그래픽 확장이 필요합니다. WE Manager에서 설치할 수 있으며, 엔진이 CPU로 렌더링하면 경고가 표시됩니다.</p>
+<h3>바탕 화면 아이콘이나 오른쪽 클릭 메뉴가 없어요</h3>
+<p>두 가지 모두 <a href="kde.html">KDE Plasma 안내</a>에서 설명합니다.</p>
+<h3>업데이트</h3>
+<p>새 버전이 나오면 WE Manager가 알려 줍니다. 새 .flatpak 파일을 받아 같은 방법으로 설치하면 엔진도 함께 업데이트됩니다.</p>
+</main>
+<footer>
+오픈 소스: <a href="https://github.com/WallpaperEngineLover/we_manager">WE Manager</a>(MIT), <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde">linux-wallpaperengine-kde</a>(GPL-3.0, <a href="https://github.com/Almamu/linux-wallpaperengine">Almamu/linux-wallpaperengine</a>의 포크). Wallpaper Engine 및 Valve와 관련이 없습니다.
+</footer>
+</body>
+</html>

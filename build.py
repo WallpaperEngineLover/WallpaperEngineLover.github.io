@@ -25,6 +25,12 @@ LANGS = {
     'zh-CN': ('zh/', '简体中文', ('安装', '常见问题', '对比'),
               '开源项目：<a href="{APP}">WE Manager</a>（MIT）和 <a href="{ENGINE}">linux-wallpaperengine-kde</a>（GPL-3.0，'
               '<a href="{ALMAMU}">Almamu/linux-wallpaperengine</a> 的分支）。与 Wallpaper Engine 和 Valve 无关。'),
+    'ja': ('ja/', '日本語', ('インストール', '質問', '比較'),
+           'オープンソース：<a href="{APP}">WE Manager</a>（MIT）と <a href="{ENGINE}">linux-wallpaperengine-kde</a>（GPL-3.0、'
+           '<a href="{ALMAMU}">Almamu/linux-wallpaperengine</a> のフォーク）。Wallpaper Engine および Valve とは関係ありません。'),
+    'ko': ('ko/', '한국어', ('설치', '질문', '비교'),
+           '오픈 소스: <a href="{APP}">WE Manager</a>(MIT), <a href="{ENGINE}">linux-wallpaperengine-kde</a>(GPL-3.0, '
+           '<a href="{ALMAMU}">Almamu/linux-wallpaperengine</a>의 포크). Wallpaper Engine 및 Valve와 관련이 없습니다.'),
 }
 
 
