@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WE Manager - Wallpaper Engine on Linux</title>
+<meta name="description" content="Play Wallpaper Engine scene, video and web wallpapers on Linux. Workshop browser, library and playlists for KDE Plasma, GNOME, Hyprland and more.">
+<link rel="canonical" href="https://wallpaperenginelover.github.io/">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WE Manager - Wallpaper Engine on Linux">
+<meta property="og:description" content="Play Wallpaper Engine scene, video and web wallpapers on Linux. Workshop browser, library and playlists for KDE Plasma, GNOME, Hyprland and more.">
+<meta property="og:url" content="https://wallpaperenginelover.github.io/">
+<meta property="og:image" content="https://wallpaperenginelover.github.io/img/social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "WE Manager", "operatingSystem": "Linux", "applicationCategory": "UtilitiesApplication", "url": "https://wallpaperenginelover.github.io/", "downloadUrl": "https://github.com/WallpaperEngineLover/we_manager/releases/latest", "sameAs": "https://github.com/WallpaperEngineLover/we_manager", "license": "https://opensource.org/license/mit", "image": "https://wallpaperenginelover.github.io/img/social.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Wallpaper Engine work on Linux?", "acceptedAnswer": {"@type": "Answer", "text": "Wallpaper Engine has no official Linux version. Its wallpapers can be played by open source engines instead. WE Manager is a desktop app that browses the Workshop and plays them with linux-wallpaperengine-kde."}}, {"@type": "Question", "name": "Do I need to buy Wallpaper Engine?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The wallpapers come from its Steam Workshop and the engine needs the assets that ship with it, so it has to be installed through Steam. Use the normal version, not a beta branch."}}, {"@type": "Question", "name": "Does it work on KDE Plasma with Wayland?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, on Plasma 6. The wallpaper is a real desktop surface, so it stays out of the taskbar and the task switcher, and mouse-reactive wallpapers work. On Plasma 5 with Wayland it does not pause behind windows."}}, {"@type": "Question", "name": "Does it work on GNOME?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. GNOME on Wayland needs a GNOME Shell extension, which WE Manager installs for you. Log out and back in once afterwards."}}, {"@type": "Question", "name": "Does it work on the Steam Deck or Bazzite?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in desktop mode. Take the Flatpak, it has the engine inside and does not touch the read-only system. SteamOS was tested in a virtual machine shaped like the Deck."}}, {"@type": "Question", "name": "Which wallpaper types work?", "acceptedAnswer": {"@type": "Answer", "text": "Scene, video and web wallpapers. The scene renderer follows Wallpaper Engine 2.9 and was compared with it on close to 300 Workshop wallpapers. What is missing is listed under Limitations."}}, {"@type": "Question", "name": "Does it pause while I play games?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, behind fullscreen windows by default. It can also pause behind maximized or focused windows, on battery and when the PC is idle."}}, {"@type": "Question", "name": "Why does the right click menu of my desktop not open?", "acceptedAnswer": {"@type": "Answer", "text": "On Wayland, web wallpapers and scenes you can click take all mouse clicks on the desktop. Other wallpapers leave the clicks to the desktop on KDE Plasma, Hyprland and GNOME."}}]}]}</script>
+</head>
+<body>
+<header>
+<a class="name" href="./"><img src="img/icon.png" width="32" height="32" alt="">WE Manager</a>
+<a href="./#install">Install</a>
+<a href="./#faq">FAQ</a>
+<a href="compare.html">Compare</a>
+<a href="https://github.com/WallpaperEngineLover/we_manager">GitHub</a>
+</header>
+<main>
+<h1>Wallpaper Engine wallpapers on Linux</h1>
+<p class="lead">WE Manager browses the Steam Workshop, keeps your library and plays scene, video and web wallpapers on
+your desktop. KDE Plasma, GNOME, Hyprland, COSMIC, XFCE and Cinnamon, on Wayland and X11.</p>
+<div class="buttons">
+<a class="main" href="https://github.com/WallpaperEngineLover/we_manager/releases/latest">Download</a>
+<a href="https://github.com/WallpaperEngineLover/we_manager">Source on GitHub</a>
+</div>
+<img src="img/desktop.webp" width="1920" height="1080" alt="WE Manager on KDE Plasma with a Wallpaper Engine wallpaper running behind it">
+
+<h2>What it does</h2>
+<ul>
+<li><b>Workshop:</b> search with filters, subscribe, like and favorite from the app.</li>
+<li><b>Library:</b> folders, tags, backups, and extra libraries on other disks.</li>
+<li><b>Several monitors:</b> one wallpaper per screen, one across all of them, or several on one screen.</li>
+<li><b>Playlists:</b> per screen, with timers, day and night lists and schedules.</li>
+<li><b>Wallpaper settings:</b> the wallpaper's own properties change live, plus scaling, FPS limit, volume and image filters.</li>
+<li><b>HDR:</b> output through the Wayland color management protocol, checked on a real HDR monitor on KDE Plasma.</li>
+<li><b>Editor:</b> lwe-editor opens and writes the same projects as Wallpaper Engine's own editor.</li>
+</ul>
+<div class="shots">
+<figure><img src="img/library.webp" width="1280" height="800" loading="lazy" alt="The wallpaper library with folders and filters"><figcaption>Library</figcaption></figure>
+<figure><img src="img/details.webp" width="1280" height="800" loading="lazy" alt="Settings of one wallpaper"><figcaption>Wallpaper settings</figcaption></figure>
+<figure><img src="img/playlists.webp" width="1280" height="800" loading="lazy" alt="A playlist"><figcaption>Playlists</figcaption></figure>
+<figure><img src="img/editor.webp" width="1920" height="1032" loading="lazy" alt="A scene wallpaper opened in lwe-editor"><figcaption>Editor</figcaption></figure>
+</div>
+
+<h2 id="install">Install</h2>
+<ol>
+<li>Install Wallpaper Engine through Steam. The wallpapers and assets come from there.</li>
+<li>Get WE Manager from the <a href="https://github.com/WallpaperEngineLover/we_manager/releases/latest">latest release</a>:
+<ul>
+<li><b>Debian, Ubuntu, Mint, Zorin, Pop!_OS:</b> the .deb</li>
+<li><b>Fedora:</b> the .rpm</li>
+<li><b>Arch and others:</b> the AppImage</li>
+<li><b>Bazzite, Silverblue, SteamOS:</b> the Flatpak, which has the engine inside</li>
+</ul></li>
+<li>Start it. The first start helps you set up the engine, then pick a wallpaper.</li>
+</ol>
+<p>The Flatpak from a terminal (needs Flathub for the runtime):</p>
+<pre>curl -LO https://github.com/WallpaperEngineLover/we_manager/releases/latest/download/we-manager.flatpak
+flatpak install --user we-manager.flatpak</pre>
+<p>Only want the command line engine? Its <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde#quick-start">quick start</a> has a portable build.</p>
+
+<h2>Supported desktops</h2>
+<div class="scroll"><table>
+<tr><th>Desktop</th><th>Session</th><th>Status</th></tr>
+<tr><td>KDE Plasma 6</td><td>Wayland</td><td>Supported</td></tr>
+<tr><td>GNOME</td><td>Wayland</td><td>Supported, with the included Shell extension</td></tr>
+<tr><td>Hyprland, COSMIC</td><td>Wayland</td><td>Supported</td></tr>
+<tr><td>XFCE, Cinnamon</td><td>X11</td><td>Supported</td></tr>
+<tr><td>Pantheon (elementary OS)</td><td>XWayland</td><td>Supported, the wallpaper takes the clicks on the desktop</td></tr>
+<tr><td>sway, niri, KDE Plasma on X11</td><td></td><td>Automated headless tests only</td></tr>
+</table></div>
+<p>The <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde#tested-distributions">tested distributions</a> include Fedora, Ubuntu, Debian, openSUSE, Arch,
+Manjaro, CachyOS, Linux Mint, Bazzite and SteamOS.</p>
+
+<h2 id="faq">Questions</h2>
+<h3>Does Wallpaper Engine work on Linux?</h3>
+<p>Wallpaper Engine has no official Linux version. Its wallpapers can be played by open source engines instead. WE Manager is a desktop app that browses the Workshop and plays them with linux-wallpaperengine-kde.</p>
+<h3>Do I need to buy Wallpaper Engine?</h3>
+<p>Yes. The wallpapers come from its Steam Workshop and the engine needs the assets that ship with it, so it has to be installed through Steam. Use the normal version, not a beta branch.</p>
+<h3>Does it work on KDE Plasma with Wayland?</h3>
+<p>Yes, on Plasma 6. The wallpaper is a real desktop surface, so it stays out of the taskbar and the task switcher, and mouse-reactive wallpapers work. On Plasma 5 with Wayland it does not pause behind windows.</p>
+<h3>Does it work on GNOME?</h3>
+<p>Yes. GNOME on Wayland needs a GNOME Shell extension, which WE Manager installs for you. Log out and back in once afterwards.</p>
+<h3>Does it work on the Steam Deck or Bazzite?</h3>
+<p>Yes, in desktop mode. Take the Flatpak, it has the engine inside and does not touch the read-only system. SteamOS was tested in a virtual machine shaped like the Deck.</p>
+<h3>Which wallpaper types work?</h3>
+<p>Scene, video and web wallpapers. The scene renderer follows Wallpaper Engine 2.9 and was compared with it on close to 300 Workshop wallpapers. What is missing is listed under <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde#limitations">Limitations</a>.</p>
+<h3>Does it pause while I play games?</h3>
+<p>Yes, behind fullscreen windows by default. It can also pause behind maximized or focused windows, on battery and when the PC is idle.</p>
+<h3>Why does the right click menu of my desktop not open?</h3>
+<p>On Wayland, web wallpapers and scenes you can click take all mouse clicks on the desktop. Other wallpapers leave the clicks to the desktop on KDE Plasma, Hyprland and GNOME.</p>
+<p>Undecided between the projects? See the <a href="compare.html">comparison</a>.</p>
+</main>
+<footer>
+Open source: <a href="https://github.com/WallpaperEngineLover/we_manager">WE Manager</a> (MIT) and <a href="https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde">linux-wallpaperengine-kde</a> (GPL-3.0), a fork of
+<a href="https://github.com/Almamu/linux-wallpaperengine">Almamu/linux-wallpaperengine</a>.
+Not affiliated with Wallpaper Engine or Valve.
+</footer>
+</body>
+</html>

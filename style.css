@@ -1,0 +1,29 @@
+:root { color-scheme: light dark; --bg: #fbfbfd; --fg: #1b1b22; --dim: #5a5a68; --line: #dcdce4; --card: #f1f1f6; --accent: #4f39f6; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #131317; --fg: #ececf1; --dim: #a3a3b2; --line: #2e2e38; --card: #1c1c22; --accent: #a6b2ff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, sans-serif; }
+main, header, footer { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+header { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; padding-top: 18px; }
+header .name { display: flex; gap: 10px; align-items: center; font-weight: 650; margin-right: auto; color: var(--fg); text-decoration: none; }
+a { color: var(--accent); }
+h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); line-height: 1.15; margin: 48px 0 12px; }
+h2 { font-size: 1.55rem; margin: 56px 0 12px; }
+h3 { font-size: 1.08rem; margin: 26px 0 4px; }
+h3 + p { margin-top: 0; }
+.lead { font-size: 1.15rem; color: var(--dim); max-width: 44em; }
+img { max-width: 100%; height: auto; border-radius: 8px; display: block; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 32px; }
+.buttons a { padding: 10px 18px; border: 1px solid var(--accent); border-radius: 8px; text-decoration: none; font-weight: 600; }
+.buttons a.main { background: #4f39f6; border-color: #4f39f6; color: #fff; }
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 18px; }
+figure { margin: 0; }
+figcaption, .note { color: var(--dim); font-size: .92rem; }
+figcaption { margin-top: 6px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); }
+.wide { min-width: 860px; }
+pre { background: var(--card); padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .88rem; }
+footer { margin-top: 64px; padding-top: 18px; padding-bottom: 40px; border-top: 1px solid var(--line); color: var(--dim); font-size: .92rem; }
